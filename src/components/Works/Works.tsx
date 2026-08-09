@@ -38,7 +38,7 @@ const Works: React.FC<WorksProps> = ({ projects, loadMoreButton = false, sliced 
             className="mb-0 lg:mb-0"
           />
           {tabData.length > 1 && (
-            <TabsList className="max-w-full w-full sm:w-auto flex justify-start">
+            <TabsList className="max-w-full w-full sm:w-auto flex justify-start overflow-x-auto">
               {tabData.map((category) => (
                 <TabsTrigger
                   key={category}
