@@ -3,165 +3,138 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply font-secondary text-base text-secondary;
-  }
-
-  .h1, .h2, .h3, .h4, .h5, .h6 {
-    @apply text-primary;
-  }
-
-  .h1 {
-    @apply font-primary text-[45px] xl:text-[90px] leading-none;
-  }
-
-  .h2 {
-    @apply text-[36px] tracking-[-0.02em] leading-[44px]
-    font-semibold;
-  }
-
-  .h3 {
-    @apply text-[20px] font-semibold;
-  }
-
-  .lead {
-    @apply text-xl;
-  }
-
-  .btn {
-    @apply rounded-lg h-12 py-3 px-5;
-  }
-
-  .btn-accent {
-    @apply bg-accent hover:bg-accent-hover text-white;
-  }
-
-  .input,
-  .textarea {
-    @apply w-full outline-none border border-[#d0d5dd]
-    focus:border-accent-hover rounded-lg placeholder:text-[#667085];
-  }
-
-  .input {
-    @apply h-12 px-[14px];
-  }
-
-  .textarea {
-    @apply resize-none p-[14px];
-  }
-
-  .active {
-    @apply text-violet-700 scale-125;
-  }
   :root {
-
     --background: 0 0% 100%;
-
-    --foreground: 0 0% 3.9%;
+    --foreground: 240 6% 10%;
 
     --card: 0 0% 100%;
-
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 240 6% 10%;
 
     --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
 
-    --popover-foreground: 0 0% 3.9%;
+    --primary: 240 6% 10%;
+    --primary-foreground: 0 0% 100%;
 
-    --primary: 0 0% 9%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
 
-    --primary-foreground: 0 0% 98%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
 
-    --secondary: 0 0% 96.1%;
+    --accent: 262 84% 58%;
+    --accent-foreground: 0 0% 100%;
 
-    --secondary-foreground: 0 0% 9%;
-
-    --muted: 0 0% 96.1%;
-
-    --muted-foreground: 0 0% 45.1%;
-
-    --accent: 0 0% 96.1%;
-
-    --accent-foreground: 0 0% 9%;
-
-    --destructive: 0 84.2% 60.2%;
-
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 89.8%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 262 84% 58%;
 
-    --input: 0 0% 89.8%;
-
-    --ring: 0 0% 3.9%;
-
-    --chart-1: 12 76% 61%;
-
+    --chart-1: 262 84% 58%;
     --chart-2: 173 58% 39%;
-
     --chart-3: 197 37% 24%;
-
     --chart-4: 43 74% 66%;
-
     --chart-5: 27 87% 67%;
 
-    --radius: 0.5rem
+    --radius: 0.75rem;
   }
-  .dark {
 
-    --background: 0 0% 3.9%;
-
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 3.9%;
-
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 3.9%;
-
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 14.9%;
-
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-
-    --input: 0 0% 14.9%;
-
-    --ring: 0 0% 83.1%;
-
-    --chart-1: 220 70% 50%;
-
-    --chart-2: 160 60% 45%;
-
-    --chart-3: 30 80% 55%;
-
-    --chart-4: 280 65% 60%;
-
-    --chart-5: 340 75% 55%
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-secondary antialiased;
+  }
+
+  /* ── Typography ─────────────────────────────── */
+  .h1 {
+    @apply font-primary text-[52px] leading-[0.95] tracking-[0.01em]
+      sm:text-[64px] lg:text-[88px] text-foreground;
+  }
+
+  .h2 {
+    @apply text-[34px] leading-[1.15] font-bold tracking-tight text-foreground
+      lg:text-[40px];
+  }
+
+  .h3 {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .lead {
+    @apply text-lg text-muted-foreground leading-relaxed;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase
+      tracking-[0.22em] text-violet-600;
+  }
+
+  /* ── Buttons ────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full
+      text-sm font-semibold transition-all duration-200 cursor-pointer
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-accent {
+    @apply bg-violet-600 text-white hover:bg-violet-700
+      shadow-[0_12px_32px_-12px_rgba(124,58,237,0.55)] hover:-translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply bg-slate-900 text-white hover:bg-slate-800 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply border border-slate-300 bg-transparent text-slate-700
+      hover:border-violet-500 hover:text-violet-700;
+  }
+
+  /* ── Form controls ──────────────────────────── */
+  .input,
+  .textarea {
+    @apply w-full outline-none border border-slate-200 rounded-xl text-sm
+      placeholder:text-slate-400 bg-white
+      transition-colors focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10;
+  }
+
+  .input {
+    @apply h-11 px-4;
+  }
+
+  .textarea {
+    @apply resize-none p-4;
+  }
+
+  /* ── Misc ───────────────────────────────────── */
+  .active {
+    @apply text-violet-700;
+  }
+
+  .mask-fade-x {
+    @apply [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)];
+  }
+
+  /* calm the typing caret: react-type-animation hardcodes a 1.1s blink */
+  .typing-term::after {
+    animation: typing-caret 1.2s step-start infinite !important;
+  }
+
+  @keyframes typing-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 20s !important;
+    transition-duration: 200ms !important;
   }
 }

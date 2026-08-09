@@ -45,8 +45,8 @@ const FixedMenu = () => {
       <AnimatePresence>
         {showMenu && showMenuButton && (
           // putih2
-            <motion.div className='fixed w-full max-w-md md:max-w-none h-[500px] bottom-10 xl:bottom-10 px-4 pointer-events-auto'>
-              <div className='bg-white w-full h-full shadow-custom max-w-[1170px] mx-auto py-12 xl:py-12 px-12 xl:px-32 flex items-center gap-12 rounded-lg'>
+            <motion.div className='fixed w-full max-w-md md:max-w-none h-[500px] bottom-10 lg:bottom-10 px-4 pointer-events-auto'>
+              <div className='bg-white w-full h-full shadow-custom max-w-[1170px] mx-auto py-12 lg:py-12 px-12 lg:px-32 flex items-center gap-12 rounded-lg'>
                 <Nav
                   containerStyles='md:border-r border-secondary/20 md:pr-12 w-full md:w-auto text-center md:text-left'
                   listStyles='flex flex-col justify-center gap-4'

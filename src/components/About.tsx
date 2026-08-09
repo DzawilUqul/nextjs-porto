@@ -1,87 +1,87 @@
 import React from 'react'
-import AnimatedText from './AnimatedText'
 import Image from 'next/image'
+import Section from './ui/Section';
+import SectionHeading from './ui/SectionHeading';
+import type { AboutContent } from '@/types';
 
-const getAge = () => {
-  const birthDate = new Date('2000-12-05')
-  const currentDate = new Date()
-  const age = currentDate.getFullYear() - birthDate.getFullYear()
-  const month = currentDate.getMonth() - birthDate.getMonth()
-  if (month < 0 || (month === 0 && currentDate.getDate() < birthDate.getDate())) {
-    return age - 1
-  }
-  return age
+interface AboutProps {
+  about: AboutContent;
+  index?: string;
 }
 
-const About = () => {
+const About: React.FC<AboutProps> = ({ about }) => {
   return (
-    <section className='relative xl:pt-10 pb-24' id='about'>
-      <div className='container mx-auto h-full'>
-        {/* Self Image */}
-        <div className='flex items-center justify-center xl:hidden'>
-          <Image 
-            src={"/assets/hero/lanyard.png"}
-            alt=''
-            quality={100}
-            priority
-            width={380}
-            height={380}
-          />
-        </div>
-        <div className='h-full flex items-center justify-center'>
-          <div className='hidden xl:flex flex-1'>
-            <div className='relative w-full max-w-[380px] ml-24'>
-              {/* shape */}
-              <div className='xl:w-[160px] h-[160px] bg-indigo-300 absolute -left-5 -top-5 -z-10'></div>
-              {/* Image Background */}
-              <div className='rounded-tl-[8px] rounded-tr-[120px] w-full bg-indigo-50 min-h-[480px] flex items-end justify-center'>
-                  <Image
-                    src='/assets/hero/dzawil_lanyard.png'
-                    alt={'Dzawil Uqul'}
-                    fill
-                    className='object-contain'
-                  />
-                {/* <div className='flex flex-row items-center justify-center space-x-2 mt-10 w-40 h-40 bg-red-400'>
-                  jkawdhjkjwahdkawjhkjawh
-                </div> */}
-              </div>
-            </div>
+    <Section id="about">
+      <SectionHeading
+        kicker="02 — About me"
+        title="Building creative tech, one project at a time."
+        description={about.roleLine}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14 items-center">
+        {/* Portrait */}
+        <div className="relative mx-auto w-full max-w-[400px]">
+          <div className="absolute -left-5 -top-5 h-40 w-40 rounded-3xl bg-violet-100 -z-10" />
+          <div className="absolute -right-4 -bottom-4 h-28 w-28 rounded-full bg-sky-100 -z-10" />
+          <div className="relative rounded-3xl border border-slate-100 bg-gradient-to-b from-violet-50/60 to-white overflow-hidden aspect-[4/5] shadow-card">
+            <Image
+              src={about.image}
+              alt={about.title}
+              fill
+              priority
+              quality={100}
+              className="object-contain"
+              sizes="(max-width: 1024px) 400px, 45vw"
+            />
           </div>
-          <div className='text-center xl:text-left w-full xl:w-[50%] mx-auto xl:mx-0 flex flex-col gap-6'>
-              <div>
-                <AnimatedText text="I'm Dzawil Uqul" textStyles='h2 mb-2 mt-5'/>
-                <p className='text-lg mb-5'>Fullstack Dev | Game Development | Artificial Intelligent | Data Science.</p>
-                <p className='max-w-[680px] mx-auto xl:mx-0 mb-10 text-justify'>
-                  I am an Informatics Engineering student with a passion for technology and innovation. 
-                  My expertise spans three exciting fields: web development, game development, and artificial intelligence (AI), 
-                  particularly in computer vision. With hands-on experience in crafting responsive web applications using modern frameworks, 
-                  developing engaging games with C# and Unity, and researching deep learning for advanced image processing, 
-                  I aim to create impactful projects that combine creativity and cutting-edge technology.
-                </p>
-                {/* Info Item */}
-                <div className='flex flex-col lg:flex-row gap-8 xl:gap-12 max-w-max mx-auto xl:mx-0 items-center'>
-                  {/* Item 1 */}
-                  <div className='max-w-max'>
-                    <div className='uppercase font-bold text-primary'>Age</div>
-                    <p>{getAge()}</p>
-                  </div>
-                  {/* Item 2 */}
-                  <div className='max-w-max'>
-                    <div className='uppercase font-bold text-primary'>Live in</div>
-                    <p>Semarang, Indonesia</p>
-                  </div>
-                  {/* Item 3 */}
-                  <div className='max-w-max'>
-                    <div className='uppercase font-bold text-primary'>Email</div>
-                    <p>dzawilu@gmail.com</p>
-                  </div>
-                </div>
+          {/* small floating tag */}
+          <div className="absolute -bottom-5 left-8 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-card">
+            <span className="text-violet-600">●</span> Open to opportunities
+          </div>
+        </div>
+
+        {/* Copy + facts */}
+        <div>
+          <h3 className="mb-4 text-2xl font-bold text-foreground">{about.title}</h3>
+          <div className="space-y-4">
+            {about.paragraphs.map((paragraph, index) => (
+              <p key={index} className="text-[15px] leading-relaxed text-slate-600">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          {/* Facts */}
+          <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {about.facts.map((fact, index) => (
+              <div
+                key={index}
+                className="rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5
+                  transition-colors hover:border-violet-200 hover:bg-violet-50/50"
+              >
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-foreground truncate">{fact.value}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 flex flex-wrap gap-4 items-center">
+            <a href="#contact" className="btn btn-accent">
+              Let&apos;s talk
+            </a>
+            <a
+              href="#work"
+              className="text-sm font-semibold text-violet-600 hover:text-violet-700 underline-offset-4 hover:underline"
+            >
+              Or explore my work →
+            </a>
+          </div>
         </div>
       </div>
-    </section>
-  )
-}
+    </Section>
+  );
+};
 
-export default About
+export default About;

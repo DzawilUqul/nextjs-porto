@@ -1,22 +1,41 @@
 import React from 'react'
-import AnimatedText from './AnimatedText'
+import Link from 'next/link'
+import Section from './ui/Section'
+import SectionHeading from './ui/SectionHeading'
 import Cards from './Cards/Cards'
+import type { Education, WorkExperience, Certification } from '@/types'
 
-const Journey = () => {
-  return (
-    <section id='journey'>
-      <div className='container mx-auto'>
-        <AnimatedText text='My Professional Journey' textStyles='h2 mb-[30px] text-center'/>
-        <Cards sliced />
-      </div>
-      <div className="flex justify-center">
-        {/* go to /journey */}
-        <button className='btn btn-accent bg-violet-500' onClick={() => window.location.href = '/journey'}>
-          More Journey
-        </button>
-      </div>
-    </section>
-  )
+interface JourneyProps {
+  experiences: WorkExperience[];
+  educations: Education[];
+  certifications: Certification[];
+  sliced?: boolean;
 }
 
-export default Journey
+const Journey: React.FC<JourneyProps> = ({ experiences, educations, certifications, sliced = false }) => {
+  return (
+    <Section id="journey" className="bg-slate-50/70">
+      <SectionHeading
+        kicker="04 — My journey"
+        title="Professional journey"
+        description="The experiences and education that shaped the way I build."
+        align="center"
+      />
+      <Cards
+        experiences={experiences}
+        educations={educations}
+        certifications={certifications}
+        slices={sliced ? { experiences: true, educations: true, certifications: true } : undefined}
+      />
+      {sliced && (
+        <div className="flex justify-center mt-10">
+          <Link href="/journey" className="btn btn-accent">
+            More Journey
+          </Link>
+        </div>
+      )}
+    </Section>
+  );
+};
+
+export default Journey;

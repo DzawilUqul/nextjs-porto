@@ -1,40 +1,38 @@
 import Link from 'next/link'
 import React from 'react'
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa"
-import { RiInstagramFill } from "react-icons/ri"
+import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa'
+import { RiInstagramFill } from 'react-icons/ri'
+import type { SocialLink } from '@/types'
 
-const socials = [
-  {
-    icon: <RiInstagramFill />,
-    path: 'https://www.instagram.com/dzawil_u/'
-  },
-  {
-    icon: <FaEnvelope />,
-    path: 'mailto:dzawilu@gmail.com'
-  },
-  {
-    icon: <FaGithub />,
-    path: 'https://github.com/DzawilUqul'
-  },
-  {
-    icon: <FaLinkedin />,
-    path: 'https://www.linkedin.com/in/dzawil-uqul-1766ab13b/'
-  },
-]
-
-
-interface SocialsProps {
-  containerStyles?: string;
-  iconStyles?: string;
+const iconMap: Record<string, React.ReactNode> = {
+  FaEnvelope: <FaEnvelope />,
+  FaGithub: <FaGithub />,
+  FaInstagram: <FaInstagram />,
+  FaLinkedin: <FaLinkedin />,
+  RiInstagramFill: <RiInstagramFill />,
 }
 
-const Socials: React.FC<SocialsProps> = ({ containerStyles, iconStyles }) => {
+interface SocialsProps {
+  socials?: SocialLink[]
+  containerStyles?: string
+  iconStyles?: string
+}
+
+const Socials: React.FC<SocialsProps> = ({ socials = [], containerStyles, iconStyles }) => {
   return (
     <div className={containerStyles}>
-      {socials.map((item, index) => {
+      {(socials.length > 0 ? socials : []).map((item, index) => {
+        const icon = iconMap[item.icon] ?? <FaGithub />
         return (
-          <Link href={item.path} key={index} className={iconStyles}>
-            <span>{item.icon}</span>
+          <Link
+            href={item.path}
+            key={index}
+            target={item.path.startsWith('http') ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            className={iconStyles}
+            aria-label={`Social link ${index + 1}`}
+          >
+            <span>{icon}</span>
           </Link>
         );
       })}

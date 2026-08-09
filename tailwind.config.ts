@@ -9,20 +9,28 @@ const config: Config = {
   theme: {
   	container: {
   		center: true,
-  		padding: '15px'
+  		padding: {
+  			DEFAULT: '20px',
+  			lg: '32px',
+  		},
   	},
   	screens: {
   		sm: '640px',
   		md: '768px',
   		lg: '1024px',
-  		xl: '1280px'
   	},
   	fontFamily: {
   		primary: 'var(--font-bebas)',
   		secondary: 'var(--font-inter)'
   	},
-  	extend: {
-  		colors: {
+extend: {
+		animation: {
+			ping: 'ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite',
+			spin: 'spin 3s linear infinite',
+			pulse: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+			bounce: 'bounce 1.6s infinite',
+		},
+		colors: {
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
@@ -33,7 +41,7 @@ const config: Config = {
   			},
   			accent: {
   				DEFAULT: 'hsl(var(--accent))',
-  				hover: '#a78bfa',
+  				hover: '#6d28d9',
   				foreground: 'hsl(var(--accent-foreground))'
   			},
   			background: 'hsl(var(--background))',
@@ -66,7 +74,9 @@ const config: Config = {
   			}
   		},
   		boxShadow: {
-  			custom: '0px 14px 54px rgba(0,0,0,0.1)'
+  			custom: '0px 14px 54px rgba(0,0,0,0.1)',
+  			soft: '0 8px 30px rgba(15,23,42,0.06)',
+  			card: '0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -8px rgba(15,23,42,0.12)',
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

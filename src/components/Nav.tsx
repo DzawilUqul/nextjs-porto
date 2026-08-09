@@ -3,13 +3,20 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-const links = [
-  { name: "Home", scrollLinkHref: "home", href: "/" },
-  { name: "About", scrollLinkHref: "about", href: "/#about" },
-  { name: "Journey", scrollLinkHref: "journey", href: "/journey" },
-  { name: "Works", scrollLinkHref: "works", href: "/works"},
-  { name: "Contact", scrollLinkHref: "contact", href: "/#contact" },
+export interface NavLinkItem {
+  name: string;
+  scrollTarget?: string;
+  href: string;
+}
+
+const links: NavLinkItem[] = [
+  { name: "Home", scrollTarget: "home", href: "/" },
+  { name: "About", scrollTarget: "about", href: "/#about" },
+  { name: "Journey", scrollTarget: "journey", href: "/journey" },
+  { name: "Works", scrollTarget: "works", href: "/works" },
+  { name: "Contact", scrollTarget: "contact", href: "/#contact" },
 ];
 
 interface NavProps {
@@ -20,33 +27,36 @@ interface NavProps {
 }
 
 const Nav: React.FC<NavProps> = ({ containerStyles, listStyles, linkStyles, closeNav }) => {
-  const pathname = usePathname(); // Get the current path
+  const pathname = usePathname();
 
   return (
     <nav className={containerStyles}>
       <ul className={listStyles}>
-        {links.map((link, index) => (
-          <li key={index}>
-            {pathname === "/" && (link.scrollLinkHref === "about" || link.scrollLinkHref === "contact" || link.scrollLinkHref === "home") ? (
-              // Use ScrollLink if on Home and link is About or Contact
-              <ScrollLink
-                to={link.scrollLinkHref}
-                smooth={true}
-                duration={1000}
-                offset={-80} // Adjust based on your navbar height
-                className={linkStyles}
-                onClick={closeNav}
-              >
-                {link.name}
-              </ScrollLink>
-            ) : (
-              // Use Next.js Link for other cases
-              <Link href={link.href} className={linkStyles} onClick={closeNav}>
-                {link.name}
-              </Link>
-            )}
-          </li>
-        ))}
+        {links.map((link, index) => {
+          const isHomePage = pathname === "/";
+          const canScroll = isHomePage && !!link.scrollTarget;
+
+          return (
+            <li key={index}>
+              {canScroll ? (
+                <ScrollLink
+                  to={link.scrollTarget as string}
+                  smooth={true}
+                  duration={700}
+                  offset={-72}
+                  className={cn("cursor-pointer", linkStyles)}
+                  onClick={closeNav}
+                >
+                  {link.name}
+                </ScrollLink>
+              ) : (
+                <Link href={link.href} className={linkStyles} onClick={closeNav}>
+                  {link.name}
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

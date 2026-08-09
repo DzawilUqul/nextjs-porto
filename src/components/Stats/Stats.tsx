@@ -18,7 +18,7 @@ const Skills = () => {
   ];
 
   return (
-    <div className="flex justify-center xl:justify-normal mx-auto xl:mx-0 gap-0 xl:gap-0 w-4/6 max-sm:w-full overflow-hidden">
+    <div className="flex justify-center lg:justify-normal mx-auto lg:mx-0 gap-0 lg:gap-0 w-4/6 max-sm:w-full overflow-hidden">
       <Marquee speed={30} play={true} pauseOnHover>
         {skills.map((skill, index) => (
           <div key={index} className="mx-4">

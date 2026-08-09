@@ -1,93 +1,93 @@
-import React from "react";
-import { useState } from "react";
+"use client";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import AnimatedText from "../AnimatedText";
+import Link from "next/link";
+import SectionHeading from "../ui/SectionHeading";
 import WorkItem from "./WorkItem";
-import { worksContent } from "@/app/Contents/content";
+import { Project, WorkCategory } from "@/types";
 
-const worksContentCards = Object.values(worksContent).map((item) => item.cards);
-
-interface WorkItemProps {
-  loadMoreButton: boolean;
+interface WorksProps {
+  projects: Project[];
+  loadMoreButton?: boolean;
+  sliced?: boolean;
 }
 
-const Works: React.FC<WorkItemProps> = ( {loadMoreButton=false} ) => {
-  // extract unique categories from data
+const Works: React.FC<WorksProps> = ({ projects, loadMoreButton = false, sliced = false }) => {
   const uniqueCategories = Array.from(
-    new Set(worksContentCards.map((item) => item.category))
+    new Set(projects.flatMap((item) => item.categories))
   );
-
-  const tabData = [...uniqueCategories.map((category) => ({ category }))];
-
-  const [tabValue, setTabValue] = useState("All");
+  const tabData = ["All", ...uniqueCategories] as WorkCategory[];
+  const [tabValue, setTabValue] = useState(tabData[0] ?? WorkCategory.All);
 
   const filterWork =
-    tabValue === "All"
-      ? worksContentCards.filter((item) => item.category !== "All")
-      : worksContentCards.filter((item) => item.category === tabValue);
+    tabValue === WorkCategory.All
+      ? projects
+      : projects.filter((item) => item.categories.includes(tabValue));
+
+  const visibleWork = sliced ? filterWork.slice(0, 6) : filterWork;
 
   return (
-    <div id="work">
-      <div className="container mx-auto">
-        <Tabs defaultValue="All" value={tabValue} onValueChange={setTabValue} className="w-full flex flex-col mt-10">
-          <div className="flex flex-col xl:flex-row items-center xl:items-start xl:justify-between mb-[30px]">
-            <AnimatedText
-              text="My Latest Work"
-              textStyles="h2 mb-[30px] xl:mb-0"
-            />
-            {/* render tab triggers */}
-            <TabsList className="max-w-max">
-              {tabData.map((item, index) => {
-                return (
-                  <TabsTrigger
-                    value={item.category}
-                    key={index}
-                    className="capitalize w-[120px]"
-                  >
-                    {item.category}
-                  </TabsTrigger>
-                );
-              })}
+    <div id="work" className="pt-2 container mx-auto">
+      <Tabs value={tabValue} onValueChange={(v) => setTabValue(v as WorkCategory)} className="w-full">
+        <div className="flex flex-col lg:flex-row items-center lg:items-end lg:justify-between gap-6">
+          <SectionHeading
+            kicker="05 — Portfolio"
+            title="Featured works"
+            description="A selection of projects across game development, web apps, and AI research."
+            className="mb-0 lg:mb-0"
+          />
+          {tabData.length > 1 && (
+            <TabsList className="max-w-full w-full sm:w-auto flex justify-start">
+              {tabData.map((category) => (
+                <TabsTrigger
+                  key={category}
+                  value={category}
+                  className="whitespace-nowrap flex-1 sm:flex-none"
+                >
+                  {category}
+                </TabsTrigger>
+              ))}
             </TabsList>
-          </div>
+          )}
+        </div>
 
-          {/* render content for the selected tab */}
-          <TabsContent value={tabValue} forceMount className="w-full">
+        <TabsContent value={tabValue} className="w-full">
+          <AnimatePresence mode="wait">
             <motion.div
-              key={tabValue} // Ensures unique animations per tab
-              initial={{ opacity: 0, y: 10 }}
+              key={tabValue}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-[30px]">
-                <AnimatePresence>
-                  {(loadMoreButton ? filterWork.slice(0, 3) : filterWork).map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -20 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <WorkItem {...item} />
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                {visibleWork.map((item, index) => (
+                  <motion.li
+                    key={item.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.06 }}
+                  >
+                    <WorkItem project={item} />
+                  </motion.li>
+                ))}
+              </ul>
+              {visibleWork.length === 0 && (
+                <p className="text-center text-slate-500 py-16">No projects in this category yet.</p>
+              )}
             </motion.div>
-          </TabsContent>
-        </Tabs>
-        {loadMoreButton && (
-          <div className="flex justify-center mt-5">
-            {/* go to /journey */}
-            <button className='btn btn-accent bg-violet-500' onClick={() => window.location.href = '/works'}>
-              More Works
-            </button>
-          </div>
-        )}
-      </div>
+          </AnimatePresence>
+        </TabsContent>
+      </Tabs>
+
+      {(loadMoreButton || sliced) && projects.length > visibleWork.length && (
+        <div className="flex justify-center mt-12">
+          <Link href="/works" className="btn btn-accent">
+            {sliced ? "More Works" : "View all works"}
+          </Link>
+        </div>
+      )}
     </div>
   );
 };

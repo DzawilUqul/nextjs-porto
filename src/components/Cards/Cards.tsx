@@ -1,77 +1,75 @@
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
 
 import Card from "./Card";
-import { content } from "@/app/Contents/content";
+import type { Education, WorkExperience, Certification } from "@/types";
 
-const cardsContent = Object.values(content).map((item) => item.cards);
-
-interface JourneyItem {
-  sliced: boolean;
+interface JourneyTabsProps {
+  slices?: {
+    experiences?: boolean;
+    educations?: boolean;
+    certifications?: boolean;
+  };
+  experiences: WorkExperience[];
+  educations: Education[];
+  certifications: Certification[];
 }
 
-const Cards: React.FC<JourneyItem> = ({ sliced=false }) => {
-  const getSlicedData = (type: string) => {
-    const filtered = cardsContent.filter((item) => item.type === type);
-    return sliced ? filtered.slice(0, 2) : filtered; // Apply slice only if sliced is true
-  };
+const Cards: React.FC<JourneyTabsProps> = ({
+  experiences,
+  educations,
+  certifications,
+  slices,
+}) => {
+  const getList = <T,>(items: T[], sliced?: boolean) => (sliced ? items.slice(0, 2) : items);
 
   return (
-    <>
-      <Tabs
-        defaultValue="experience"
-        className="w-full flex flex-col items-center"
-      >
-        <TabsList className="max-w-max mb-[30px]">
-          <TabsTrigger value="experience">Experience</TabsTrigger>
-          <TabsTrigger value="education">Education</TabsTrigger>
-          <TabsTrigger value="skills">My Skills</TabsTrigger>
-        </TabsList>
-        <TabsContent value="experience" className="w-full">
-          <AnimatePresence>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
-            >
-              {getSlicedData("experience").map((card, index) => (
-                <Card key={index} {...card} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </TabsContent>
-        <TabsContent value="education" className="w-full">
-          <AnimatePresence>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-              >
-              {getSlicedData("education").map((card, index) => (
-                <Card key={index} {...card} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </TabsContent>
-        <TabsContent value="skills" className="w-full">
-          <AnimatePresence>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
-            >
-              {getSlicedData("skills").map((card, index) => (
-                <Card key={index} {...card} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </TabsContent>
-      </Tabs>
-    </>
+    <Tabs defaultValue="experience" className="w-full">
+      <TabsList className="w-full sm:w-auto bg-slate-200/40">
+        <TabsTrigger value="experience" className="flex-1 sm:flex-none">Experience</TabsTrigger>
+        <TabsTrigger value="education" className="flex-1 sm:flex-none">Education</TabsTrigger>
+        <TabsTrigger value="skills" className="flex-1 sm:flex-none">My Skills</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="experience">
+        <div className="flex flex-col gap-6 lg:pl-0">
+          {getList(experiences, slices?.experiences).map((card, index) => (
+            <Card
+              key={card.slug}
+              data={card}
+              type="experience"
+              isLast={index === getList(experiences, slices?.experiences).length - 1}
+            />
+          ))}
+        </div>
+      </TabsContent>
+
+      <TabsContent value="education">
+        <div className="flex flex-col gap-6">
+          {getList(educations, slices?.educations).map((card, index) => (
+            <Card
+              key={card.slug}
+              data={card}
+              type="education"
+              isLast={index === getList(educations, slices?.educations).length - 1}
+            />
+          ))}
+        </div>
+      </TabsContent>
+
+      <TabsContent value="skills">
+        <div className="flex flex-col gap-6">
+          {getList(certifications, slices?.certifications).map((card, index) => (
+            <Card
+              key={card.slug}
+              data={card}
+              type="skills"
+              isLast={index === getList(certifications, slices?.certifications).length - 1}
+            />
+          ))}
+        </div>
+      </TabsContent>
+    </Tabs>
   );
 };
 

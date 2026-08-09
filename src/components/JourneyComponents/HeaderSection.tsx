@@ -1,7 +1,18 @@
 import Image from "next/image";
 import MetaInfo from "./MetaInfo";
-import { Header } from "@/types/ContentTypes";
 
+interface HeaderProps {
+  title: string;
+  description: string;
+  author: string;
+  publishedDate: string;
+  github?: string;
+  youtube?: string;
+  relatedLink?: string;
+  image: string;
+  width: number;
+  height: number;
+}
 
 export default function HeaderSection({
   title,
@@ -14,11 +25,11 @@ export default function HeaderSection({
   youtube,
   github,
   relatedLink,
-}: Header) {
+}: HeaderProps) {
   return (
     <div>
       {/* Title */}
-      <h1 className="h1 text-start">{title}</h1>
+      <h1 className="h2 text-start">{title}</h1>
       {/* Author */}
       <MetaInfo label="Author :" value={author} />
       {/* Published Date */}

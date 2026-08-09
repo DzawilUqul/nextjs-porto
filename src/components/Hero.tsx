@@ -1,101 +1,152 @@
 "use client";
-import React from 'react'
+import React from "react";
 import { TypeAnimation } from "react-type-animation";
 import { Link as ScrollLink } from "react-scroll";
-import Image from 'next/image';
-import RotatingShape from './RotatingShape';
-import Stats from './Stats/Stats';
+import Image from "next/image";
+import Marquee from "react-fast-marquee";
+import RotatingShape from "./RotatingShape";
+import StatsItem from "./Stats/StatsItem";
+import Container from "@/components/ui/Container";
+import type { HeroContent, HeroStat, Skill } from "@/types";
 
-const Hero = () => {
-  return(
-    <section className='h-[800px] relative bg-accent/10 xl:bg-white' id='home'>
-      {/* Header */}
-      {/* <Header /> */}
-      <div className='container mx-auto h-full'>
-        <div className='relative z-20 h-full w-full xl:max-w-[768px] flex flex-col items-center xl:items-start justify-center text-center xl:text-left pt-10'>
-          <h1 className='h1 mb-2 max-w-[320px] xl:max-w-none'>
-            <span className='text-violet-500'>I Build And</span> Design Powerful
-            <TypeAnimation
-              preRenderFirstString={true}
-              sequence={["Websites", 2000, "Games", 2000, "Apps", 2000]}
-              speed={50}
-              repeat={Infinity}
-              wrapper='span'
-              cursor={true}
-              className='ml-2 xl:ml-4'
-            />
-          </h1>
-          <p className='lead max-w-[476px] mb-7'>
-          Passionate about Web Development, Game Development, AI, and Data Science.
-          </p>
-          <ScrollLink to='contact' smooth={true}>
-            <button className='btn btn-accent bg-violet-500 mb-8'>Contact me</button>
-          </ScrollLink>
-          {/* Stats */}
-          <Stats />
+interface HeroProps {
+  hero: HeroContent;
+  stats: HeroStat[];
+  skills: Skill[];
+}
+
+const Hero: React.FC<HeroProps> = ({ hero, stats, skills }) => {
+  const typeSequence = hero.words.flatMap((word) => [word, 1800]);
+
+  return (
+    <section id="home" className="relative overflow-hidden pt-28 lg:pt-20 pb-10 lg:pb-16">
+      {/* soft background shapes */}
+      <div
+        aria-hidden
+        className="absolute -top-32 -right-40 w-[520px] h-[520px] rounded-full bg-violet-200/40 blur-3xl pointer-events-none"
+      />
+      <div
+        aria-hidden
+        className="absolute top-72 -left-56 w-[460px] h-[460px] rounded-full bg-sky-100/60 blur-3xl pointer-events-none"
+      />
+
+      <Container className="relative">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-14 lg:gap-10">
+          {/* ── Copy ── */}
+          <div className="text-center lg:text-left">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
+              </span>
+              {hero.kicker}
+            </p>
+
+            <h1 className="h1 mt-6">
+              <span className="text-slate-400">{hero.title}</span>
+              <br />
+              <span className="text-violet-600">
+                <TypeAnimation
+                  preRenderFirstString={true}
+                  sequence={typeSequence}
+                  speed={{ type: "keyStrokeDelayInMs", value: 140 }}
+                  repeat={Infinity}
+                  wrapper="span"
+                  cursor={true}
+                  className="typing-term"
+                />
+              </span>
+            </h1>
+
+            <p className="lead mt-6 max-w-xl mx-auto lg:mx-0">{hero.subtitle}</p>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <ScrollLink to="contact" smooth={true} duration={700} offset={-72}>
+                <button className="btn btn-accent">{hero.primaryCta.label}</button>
+              </ScrollLink>
+              <ScrollLink to="work" smooth={true} duration={700} offset={-72}>
+                <button className="btn btn-outline">{hero.secondaryCta.label}</button>
+              </ScrollLink>
+            </div>
+
+            {/* Stats */}
+            {stats.length > 0 && (
+              <div className="mt-12 grid grid-cols-3 max-w-md mx-auto lg:mx-0 divide-x divide-slate-200">
+                {stats.map((stat, index) => (
+                  <StatsItem
+                    key={index}
+                    endCountNumber={stat.value}
+                    endCountText={stat.suffix}
+                    text={stat.label}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* ---------- Visual ---------- */}
+          <div className="relative hidden lg:flex justify-end">
+            <div className="relative w-full max-w-[430px]">
+            {/* <div className="absolute w-full h-full bg-red-400 rounded-[2.5rem] bg-gradient-to-br from-violet-500 to-sky-400 opacity-20 blur-xl" /> */}
+              <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-gradient-to-br from-violet-100 via-white to-sky-50 border border-slate-200/60 shadow-card">
+                <Image
+                  src={hero.image}
+                  alt={hero.imageAlt}
+                  fill
+                  priority
+                  quality={100}
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 0px, 430px"
+                />
+              </div>
+
+              {/* floating accent chips */}
+              <div
+                className="absolute -left-10 bottom-56 w-14 h-14 opacity-70"
+                data-scroll data-scroll-speed="0.2"
+              >
+                <RotatingShape
+                  content={<span className="block h-7 w-7 rounded-full bg-violet-500/20 border border-violet-400/40" />}
+                  direction="right"
+                  duration={6}
+                />
+              </div>
+              <div
+                className="absolute -right-8 top-14 w-16 h-16 opacity-80"
+                data-scroll data-scroll-speed="0.15"
+              >
+                <RotatingShape
+                  content={<span className="block h-5 w-5 rounded-md bg-sky-400/30 border border-sky-300/50" />}
+                  direction="left"
+                  duration={5}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        {/* Image */}
-        <div className='hidden xl:flex w-[55vw] h-[800px] absolute top-0 right-0 bg-indigo-200'>
-          <div className='absolute w-[708px] h-[792px] top-12 bottom-0 z-41 left-[2.5vw]'>
-            <Image
-              src="/assets/hero/lanyard.png"
-              // fill
-              quality={100}
-              alt="Developer"
-              height={652}
-              width={568}
-              priority
-              className="object-contain"
-            />
+
+        {/* ── Skills marquee strip ── */}
+        {skills.length > 0 && (
+          <div className="mt-20 border-y border-slate-100 py-7 mask-fade-x">
+            <Marquee speed={20} play={true} pauseOnHover gradient={false}>
+              {skills.map((skill, index) => (
+                <div key={index} className="flex items-center gap-5 mx-6">
+                  <Image
+                    width={30}
+                    height={30}
+                    alt={skill.name}
+                    src={skill.src}
+                    className="h-7 w-auto opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all"
+                  />
+                  <span className="text-sm text-slate-400">{skill.name}</span>
+                </div>
+              ))}
+            </Marquee>
           </div>
-          {/* Arrow Shape */}
-          <div 
-            className='hidden xl:flex absolute top-48 left-[4vw]'
-            data-scroll data-scroll-speed='0.05'
-          >
-            <Image src="/assets/hero/arrow.svg" width={160} height={160} alt=''/>
-          </div>
-          {/* Shape 1 */}
-          <div 
-            className='absolute top-[600px] left-[3vw]'
-            data-scroll data-scroll-speed='0.2'
-          >
-            <RotatingShape 
-              content={
-                <Image src="assets/hero/shape-1.svg" width={38} height={38} alt=''/>
-              }
-              direction='right'
-              duration={6}
-            />
-          </div>
-          {/* Shape 2 */}
-          <div className='absolute top-[240px] left-[30vw]'
-            data-scroll data-scroll-speed='0.1'
-          >
-            <RotatingShape
-              content={
-                <Image src="assets/hero/shape-2.svg" width={34} height={34} alt=''/>
-              }
-              direction='right'
-              duration={5}
-            />
-          </div>
-          {/* Shape 3 */}
-          <div className='absolute top-[480px] left-[40vw]'
-            data-scroll data-scroll-speed='0.08'
-          >
-            <RotatingShape 
-              content={
-                <Image src="assets/hero/shape-3.svg" width={36} height={36} alt=''/>
-              }
-              direction='left'
-              duration={7}
-            />
-          </div>
-        </div>
-      </div>
+        )}
+      </Container>
     </section>
-  )
+  );
 };
 
-export default Hero
+export default Hero;

@@ -1,202 +1,164 @@
-import React, { useEffect } from "react";
-import { useForm, ValidationError } from "@formspree/react";
-import AnimatedText from "./AnimatedText";
-import { FaCheckCircle } from "react-icons/fa";
+"use client";
 
-const Contact = () => {
-  const [state, handleSubmit] = useForm("xovqlnjk");
-  const [formData, setFormData] = React.useState({
+import React, { useEffect, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import { FaCheckCircle } from "react-icons/fa";
+import Section from "./ui/Section";
+import SectionHeading from "./ui/SectionHeading";
+import Socials from "./Socials";
+import type { ContactContent, SocialLink } from "@/types";
+
+interface ContactProps {
+  contact: ContactContent;
+  socials?: SocialLink[];
+}
+
+const Contact: React.FC<ContactProps> = ({ contact, socials = [] }) => {
+  const [state, handleSubmit] = useForm(contact.formspreeId);
+  const [formData, setFormData] = useState({
     firstname: "",
     lastname: "",
     email: "",
     phone: "",
     message: "",
   });
+  const [showSuccess, setShowSuccess] = useState(false);
 
-  const [showIcon, setShowIcon] = React.useState(false);
-
-  const HandleChange = (
+  const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // clear the form after submission
   useEffect(() => {
     if (state.succeeded) {
-      setShowIcon(true);
-      setFormData({
-        firstname: "",
-        lastname: "",
-        email: "",
-        phone: "",
-        message: "",
-      });
-
-      // hide the icon after 3 seconds
-      const timer = setTimeout(() => {
-        setShowIcon(false);
-      }, 3000);
-
+      setShowSuccess(true);
+      setFormData({ firstname: "", lastname: "", email: "", phone: "", message: "" });
+      const timer = setTimeout(() => setShowSuccess(false), 4000);
       return () => clearTimeout(timer);
     }
   }, [state.succeeded]);
 
-  // handle form submission
-  const HandleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    handleSubmit(formData);
-  };
   return (
-    <section className="pt-8 xl:pt-12 pb-32" id="contact">
-      <div className="container mx-auto">
+    <Section id="contact" className="bg-slate-50/70">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-20">
+        {/* ── Left: copy + info ── */}
         <div>
-          <div>
-            <AnimatedText
-              text="Let's Work Together"
-              textStyles="h2 mb-12 text-center xl:text-left"
-            />
-            <form 
-              onSubmit={HandleSubmit}
-              className="flex flex-col gap-6 w-full max-w-[480px]">
-              {/* Firstname & Lastname */}
-              <div className="flex gap-2">
-                {/* Firstname */}
-                <div className="flex-1 ">
-                  <label
-                    htmlFor="firstname"
-                    className="block mb-2 text-sm font-medium text-primary"
-                  >
-                    FirstName <span className="text-violet-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="firstname"
-                    name="firstname"
-                    className="input"
-                    value={formData.firstname}
-                    placeholder="First Name"
-                    required
-                    onChange={HandleChange}
-                  />
-                </div>
-                {/* Lastname */}
-                <div className="flex-1 ">
-                  <label
-                    htmlFor="lastname"
-                    className="block mb-2 text-sm font-medium text-primary"
-                  >
-                    Lastname <span className="text-violet-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="lastname"
-                    name="lastname"
-                    className="input"
-                    value={formData.lastname}
-                    placeholder="Last Name"
-                    required
-                    onChange={HandleChange}
-                  />
-                </div>
-              </div>
-              {/* Email */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block mb-2 text-sm font-medium text-primary"
-                >
-                  Email <span className="text-violet-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="email"
-                  name="email"
-                  className="input"
-                  value={formData.email}
-                  placeholder="youremail@email.com"
-                  required
-                  onChange={HandleChange}
-                />
-                <ValidationError
-                  field="email"
-                  prefix="Email"
-                  errors={state.errors}
-                />
-              </div>
-              {/* Phone */}
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block mb-2 text-sm font-medium text-primary"
-                >
-                  Phone <span className="text-violet-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="phone"
-                  name="phone"
-                  className="input"
-                  value={formData.phone}
-                  placeholder="08123456789"
-                  onChange={HandleChange}
-                />
-              </div>
-              {/* Message */}
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block mb-2 text-sm font-medium text-primary"
-                >
-                  Message <span className="text-violet-500">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  className="textarea"
-                  value={formData.message}
-                  placeholder="Your message here"
-                  rows={5}
-                  required
-                  onChange={HandleChange}
-                />
-                <ValidationError
-                  field="Message"
-                  prefix="message"
-                  errors={state.errors}
-                />
-              </div>
-              <button type="submit" disabled={state.submitting} className="btn btn-accent bg-violet-500 flex items-center justify-center gap-2">
-                {state.submitting ? (
-                  <span>Sending...</span>
-                ) : (
-                  <>
-                    {/* Show Icon With opacity Transition */}
-                    <FaCheckCircle 
-                      className={`absolute text-white text-lg transition-opacity duration-500 ease-in-out ${
-                        showIcon ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                    {/* Button Text */}
-                    <span
-                      className={`transition-opacity duration-500 ease-in-out ${
-                        showIcon ? "opacity-0" : "opacity-100"
-                      }`}
+          <SectionHeading
+            kicker="06 — Contact"
+            title={contact.ctaTitle}
+            description={contact.ctaDescription}
+          />
+
+          <ul className="space-y-4 -mt-4">
+            {[
+              { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+              { label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` },
+              { label: "Location", value: contact.location, href: undefined },
+            ].map((item) => (
+              <li key={item.label} className="flex items-center gap-4">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-600">
+                  <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                    {item.label}
+                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="text-[15px] font-medium text-foreground hover:text-violet-600 transition-colors"
                     >
-                      Send Message
-                    </span>
-                  </>
-                )}
-              </button>
-            </form>
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-[15px] font-medium text-foreground">{item.value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+              Find me on
+            </p>
+            <Socials
+              socials={socials}
+              containerStyles="flex items-center gap-3"
+              iconStyles="text-base w-10 h-10 border border-slate-200 rounded-full text-slate-600 flex items-center justify-center hover:border-violet-500 hover:text-violet-600 transition-colors"
+            />
           </div>
         </div>
+
+        {/* ── Right: form card ── */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSubmit(formData);
+          }}
+          className="rounded-3xl border border-slate-300 bg-white p-7 lg:p-9 shadow-card space-y-5"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label htmlFor="firstname" className="mb-2 block text-sm font-medium text-foreground">
+                First name <span className="text-violet-600">*</span>
+              </label>
+              <input type="text" id="firstname" name="firstname" className="input" placeholder="John" required value={formData.firstname} onChange={handleChange} />
+            </div>
+            <div>
+              <label htmlFor="lastname" className="mb-2 block text-sm font-medium text-foreground">
+                Last name <span className="text-violet-600">*</span>
+              </label>
+              <input type="text" id="lastname" name="lastname" className="input" placeholder="Doe" required value={formData.lastname} onChange={handleChange} />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
+              Email <span className="text-violet-600">*</span>
+            </label>
+            <input type="email" id="email" name="email" className="input" placeholder="you@email.com" required value={formData.email} onChange={handleChange} />
+            <ValidationError field="email" prefix="Email" errors={state.errors} />
+          </div>
+
+          <div>
+            <label htmlFor="phone" className="mb-2 block text-sm font-medium text-foreground">
+              Phone
+            </label>
+            <input type="tel" id="phone" name="phone" className="input" placeholder="+62 812 3456 7890" value={formData.phone} onChange={handleChange} />
+          </div>
+
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
+              Message <span className="text-violet-600">*</span>
+            </label>
+            <textarea id="message" name="message" className="textarea" placeholder="Tell me about your project..." rows={5} required value={formData.message} onChange={handleChange} />
+            <ValidationError field="message" prefix="Message" errors={state.errors} />
+          </div>
+
+          <button type="submit" disabled={state.submitting} className="btn btn-accent w-full">
+            {state.submitting ? (
+              <span>Sending...</span>
+            ) : (
+              <span className="flex items-center justify-center gap-2">
+                Send Message
+                <FaCheckCircle
+                  className={`transition-opacity duration-500 ${showSuccess ? "opacity-100" : "opacity-0"}`}
+                />
+              </span>
+            )}
+          </button>
+
+          {showSuccess && (
+            <p className="text-center text-sm font-medium text-emerald-600">
+              Message sent! I&apos;ll get back to you soon.
+            </p>
+          )}
+        </form>
       </div>
-    </section>
+    </Section>
   );
 };
 

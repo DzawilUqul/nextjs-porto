@@ -4,84 +4,98 @@ import Logo from "./Logo";
 import Nav from "./Nav";
 import Socials from "./Socials";
 import { Squash as Hamburger } from "hamburger-react";
+import { cn } from "@/lib/utils";
+import type { SocialLink } from "@/types";
 
-const Header = () => {
+interface HeaderProps {
+  socials?: SocialLink[];
+}
+
+const Header: React.FC<HeaderProps> = ({ socials = [] }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    // Cleanup event listener on component unmount
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const closeNav = () => {
-    setIsOpen(false);
-  };
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const closeNav = () => setIsOpen(false);
+
+  const linkStyles =
+    "relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 " +
+    "after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-violet-600 " +
+    "after:transition-all after:duration-300 hover:after:w-full";
 
   return (
     <>
-      <div className="relative">
-        <header
-          className={`fixed top-0 w-full md:py-[20px] xl:py-[20px] z-50 transition-all duration-500 ${
-            isScrolled && `bg-white bg-opacity-30 backdrop-blur-xl shadow-sm`
-          }`}
-        >
-          <div className="container mx-auto">
-            <div className="flex max-md:py-4 flex-row max-md:justify-between lg:flex-row items-center gap-4 lg:justify-between">
-              {/* Logo */}
-              <Logo />
-              <div className="flex max-md:hidden items-center gap-12">
-                {/* Navigations & Socials */}
-                <Nav
-                  containerStyles="xl:flex"
-                  listStyles="flex gap-5 max-lg:gap-0"
-                  linkStyles="text-primary w-[80px] h-[40px] flex text-center items-center justify-center font-primary text-2xl tracking-[1.4px] transition-all duration-300 cursor-pointer hover:text-violet-700 hover:scale-150"
-                />
-              </div>
+      <header
+        className={cn(
+          "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+          isScrolled
+            ? "bg-white/90 backdrop-blur-xl shadow-[0_1px_0_rgba(15,23,42,0.05)]"
+            : "bg-transparent"
+        )}
+      >
+        <div className="container mx-auto">
+          <div className="flex items-center justify-between h-16 lg:h-20">
+            <Logo />
+
+            {/* Desktop navigation */}
+            <Nav
+              containerStyles="hidden lg:block"
+              listStyles="flex items-center gap-8"
+              linkStyles={linkStyles}
+            />
+
+            {/* Right side */}
+            <div className="flex items-center gap-4">
               <Socials
-                containerStyles="flex max-md:hidden items-center gap-2"
-                iconStyles="text-base w-[32px] h-[32px] bg-primary text-white flex items-center justify-center rounded-full"
+                socials={socials}
+                containerStyles="hidden md:flex items-center gap-2"
+                iconStyles="text-slate-500 hover:text-violet-600 transition-colors duration-200 text-base"
               />
-              <div className="hidden max-md:block">
+              <div className="lg:hidden">
                 <Hamburger
                   size={24}
-                  duration={0.5}
-                  distance="md"
+                  duration={0.4}
+                  distance="sm"
                   toggled={isOpen}
                   toggle={setIsOpen}
                 />
               </div>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="fixed top-0 left-0 w-full h-screen bg-white bg-opacity-95 z-40 flex flex-col items-center justify-center transition-all duration-300">
-            <Nav
-              containerStyles="flex flex-col items-center gap-8"
-              listStyles="flex flex-col items-center gap-6"
-              linkStyles="text-primary text-2xl font-primary tracking-wide transition-all duration-300 cursor-pointer hover:text-violet-700"
-              closeNav={closeNav}
-            />
-            <Socials
-              containerStyles="flex gap-4 mt-8"
-              iconStyles="text-base w-[40px] h-[40px] bg-primary text-white flex items-center justify-center rounded-full"
-            />
-          </div>
+      {/* Mobile navigation overlay */}
+      <div
+        className={cn(
+          "fixed inset-0 z-40 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center gap-12 lg:hidden transition-opacity duration-300",
+          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
+      >
+        <Nav
+          containerStyles="flex flex-col items-center"
+          listStyles="flex flex-col items-center gap-7"
+          linkStyles="text-2xl font-medium text-slate-700 hover:text-violet-600 transition-colors"
+          closeNav={closeNav}
+        />
+        <Socials
+          socials={socials}
+          containerStyles="flex items-center gap-4"
+          iconStyles="text-base w-10 h-10 border border-slate-200 rounded-full text-slate-600 flex items-center justify-center hover:border-violet-500 hover:text-violet-600 transition-colors"
+        />
       </div>
     </>
   );

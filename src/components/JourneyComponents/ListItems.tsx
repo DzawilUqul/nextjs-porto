@@ -1,8 +1,13 @@
-import type { ListItem } from "@/types/ContentTypes";
 import ProjectItem from "./ProjectItem";
 
+interface ListItemType {
+  title: string;
+  description: string;
+  images?: string[];
+}
+
 interface ListItemProps {
-  lists: ListItem[] | undefined;
+  lists: ListItemType[] | undefined;
 }
 
 export default function ListItems({ lists }: ListItemProps) {
