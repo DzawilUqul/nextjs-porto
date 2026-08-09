@@ -28,7 +28,7 @@ const Works: React.FC<WorksProps> = ({ projects, loadMoreButton = false, sliced 
   const visibleWork = sliced ? filterWork.slice(0, 6) : filterWork;
 
   return (
-    <div id="work" className="pt-2 container mx-auto">
+    <div id="works" className="pt-2 container mx-auto">
       <Tabs value={tabValue} onValueChange={(v) => setTabValue(v as WorkCategory)} className="w-full">
         <div className="flex flex-col lg:flex-row items-center lg:items-end lg:justify-between gap-6">
           <SectionHeading

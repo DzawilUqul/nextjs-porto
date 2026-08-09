@@ -15,7 +15,7 @@ const links: NavLinkItem[] = [
   { name: "Home", scrollTarget: "home", href: "/" },
   { name: "About", scrollTarget: "about", href: "/#about" },
   { name: "Journey", scrollTarget: "journey", href: "/journey" },
-  { name: "Works", scrollTarget: "works", href: "/works" },
+  { name: "Works", scrollTarget: "works", href: "/#works" },
   { name: "Contact", scrollTarget: "contact", href: "/#contact" },
 ];
 
