@@ -30,15 +30,14 @@ export interface ContentDetail {
 /** Category enum for works filtering */
 export enum WorkCategory {
   All = "All",
-  GameDev = "Game Dev",
   DataScience = "Data Science",
   ComputerVision = "Computer Vision",
-  WebDev = "Web Dev",
-  AI = "AI",
+  NLP = "NLP",
+  AIDev = "AI & Automation",
 }
 
 /**
- * A project or work item (games, AI projects, web apps, etc.)
+ * A project or work item (AI, computer vision, NLP, data science, etc.)
  */
 export interface Project {
   slug: string;

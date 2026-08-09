@@ -34,7 +34,7 @@ const Works: React.FC<WorksProps> = ({ projects, loadMoreButton = false, sliced 
           <SectionHeading
             kicker="05 — Portfolio"
             title="Featured works"
-            description="A selection of projects across game development, web apps, and AI research."
+            description="A selection of projects across computer vision, NLP, data science, and AI automation."
             className="mb-0 lg:mb-0"
           />
           {tabData.length > 1 && (

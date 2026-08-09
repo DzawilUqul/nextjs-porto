@@ -27,7 +27,7 @@ const getAge = () => {
 
 export const defaultSite: SiteContent = {
   name: "Dzawil Uqul",
-  tagline: "Full Stack Developer · Game Developer · AI & Data Science",
+  tagline: "AI Engineer · Data Scientist · Computer Vision & NLP Researcher",
   socials: [
     { icon: "RiInstagramFill", path: "https://www.instagram.com/dzawil_u/" },
     { icon: "FaEnvelope", path: "mailto:dzawilu@gmail.com" },
@@ -39,27 +39,27 @@ export const defaultSite: SiteContent = {
 export const defaultHero: HeroContent = {
   kicker: "Open for opportunities & collaborations",
   title: "I build and design powerful",
-  words: ["AI systems", "websites", "scalable apps", "games"],
+  words: ["AI systems", "computer vision", "data pipelines", "NLP solutions"],
   subtitle:
-    "Passionate about AI, Web Development, and Data Science. I craft products that combine creativity with cutting-edge technology.",
+    "AI Engineer and Data Scientist with a research background in computer vision and natural language processing — turning data and deep learning into products that matter.",
   image: "/assets/hero/lanyard.png",
-  imageAlt: "Dzawil Uqul - Developer portrait",
+  imageAlt: "Dzawil Uqul - AI Engineer portrait",
   primaryCta: { label: "Contact me", target: "#contact" },
   secondaryCta: { label: "View my work", target: "#work" },
 };
 
 export const defaultStats: HeroStat[] = [
-  { value: 4, suffix: "+", label: "Years of experience" },
-  { value: 15, suffix: "+", label: "Projects completed" },
-  { value: 12, suffix: "+", label: "Certifications earned" },
+  { value: 3, suffix: "+", label: "Years of experience" },
+  { value: 10, suffix: "+", label: "Projects completed" },
+  { value: 7, suffix: "+", label: "Certifications earned" },
 ];
 
 export const defaultAbout: AboutContent = {
   title: "I'm Dzawil Uqul",
-  roleLine: "Fullstack Dev | Game Development | Artificial Intelligence | Data Science",
+  roleLine: "AI Engineer | Computer Vision Researcher | Data Scientist | NLP",
   paragraphs: [
-    "I am an Informatics Engineering student with a passion for technology and innovation. My expertise spans three exciting fields: web development, game development, and artificial intelligence (AI), particularly in computer vision.",
-    "With hands-on experience in crafting responsive web applications using modern frameworks, developing engaging games with C# and Unity, and researching deep learning for advanced image processing, I aim to create impactful projects that combine creativity and cutting-edge technology.",
+    "I am an Informatics Engineering graduate with a GPA of 3.97, specialized in Artificial Intelligence with a proven talent for architecting and implementing end-to-end computer vision solutions.",
+    "My work spans the full development lifecycle — from algorithmic research and deep learning model design to real-world deployment on edge devices like Jetson Nano. I've published research in international seminars and actively build systems both independently and within collaborative university teams.",
   ],
   image: "/assets/hero/dzawil_lanyard.png",
   facts: [
@@ -71,57 +71,59 @@ export const defaultAbout: AboutContent = {
 
 export const defaultServices: Service[] = [
   {
-    iconName: "FaLaptopCode",
-    title: "Web Development",
+    iconName: "FaCamera",
+    title: "Computer Vision Engineer",
     description:
-      "Designing and implementing scalable, responsive web applications with modern frameworks and tools.",
+      "Architecting and implementing end-to-end computer vision solutions — from segmentation and object detection to real-time edge deployment.",
   },
   {
     iconName: "FaChartLine",
     title: "Data Scientist",
     description:
-      "Performing data cleaning, visualization, and statistical analysis to derive actionable insights.",
+      "End-to-end data science: cleaning, EDA, feature engineering, predictive modeling, and statistical analysis to drive actionable insights.",
   },
   {
-    iconName: "FaGamepad",
-    title: "Game Development",
+    iconName: "FaComments",
+    title: "NLP Specialist",
     description:
-      "Developing interactive and optimized game mechanics using Unity and C#.",
+      "Building natural language processing systems — sentiment analysis, semantic search, and AI agents that understand and generate language.",
   },
   {
-    iconName: "FaCamera",
-    title: "Computer Vision Engineer",
+    iconName: "FaRobot",
+    title: "AI Engineer & Automation",
     description:
-      "Implementing AI-powered image processing and object detection systems.",
+      "Designing multi-agent AI systems and automation pipelines that research, generate content, and publish fully autonomously.",
   },
 ];
 
 export const defaultSkills: Skill[] = [
-  { name: "C#", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" },
+  { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+  { name: "TensorFlow", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" },
+  { name: "Keras", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg" },
+  { name: "OpenCV", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" },
+  { name: "ONNX", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/onnx/onnx-original.svg" },
+  { name: "CUDA", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cuda/cuda-original.svg" },
+  { name: "Pandas", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
+  { name: "NumPy", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" },
+  { name: "scikit-learn", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" },
+  { name: "SQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+  { name: "Streamlit", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" },
+  { name: "FastAPI", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
   { name: "TypeScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-  { name: "Bootstrap", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" },
-  { name: "CSS", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
-  { name: "HTML", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
   { name: "JavaScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-  { name: "Git", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
-  { name: "Unity", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg" },
-  { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
   { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
   { name: "Next.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original-wordmark.svg" },
-  { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+  { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+  { name: "Git", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
 ];
 
 export const defaultCertificates: CertificateEntry[] = [
-  { name: "Nvidia", src: "/assets/certificates/nvidia.png" },
-  { name: "Unity", src: "/assets/certificates/unity.png" },
-  { name: "Aws", src: "/assets/certificates/aws.png" },
-  { name: "Dicoding", src: "/assets/certificates/Dicoding1.jpg" },
-  { name: "Dicoding", src: "/assets/certificates/Dicoding2.jpg" },
-  { name: "Dicoding", src: "/assets/certificates/Dicoding3.jpg" },
-  { name: "Dicoding", src: "/assets/certificates/Dicoding4.jpg" },
-  { name: "Kaggle", src: "/assets/certificates/kaggle1.png" },
-  { name: "Kaggle", src: "/assets/certificates/kaggle2.png" },
-  { name: "Kaggle", src: "/assets/certificates/kaggle3.png" },
+  { name: "NVIDIA", src: "/assets/certificates/nvidia.png" },
+  { name: "AWS", src: "/assets/certificates/aws.png" },
+  { name: "Dicoding AI", src: "/assets/certificates/BelajarDasarAI.jpg" },
+  { name: "Dicoding DS", src: "/assets/certificates/BelajarDasarDS.jpg" },
+  { name: "Dicoding SQL", src: "/assets/certificates/BelajarDasarSQL.jpg" },
+  { name: "Dicoding Python", src: "/assets/certificates/MemulaiPemrogramanDenganPython.jpg" },
 ];
 
 export const defaultContact: ContactContent = {

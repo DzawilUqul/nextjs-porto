@@ -125,7 +125,7 @@ export const servicesSchema: SectionSchema = {
   description: "Cards in the “What I do” grid. Icon names map to react-icons.",
   collection: true,
   fields: [
-    field("iconName", "Icon (e.g. FaLaptopCode, FaChartLine, FaGamepad, FaCamera)"),
+    field("iconName", "Icon (e.g. FaCamera, FaChartLine, FaComments, FaRobot)"),
     field("title", "Title"),
     textarea("description", "Description"),
   ],
@@ -207,7 +207,7 @@ export const projectsSchema: SectionSchema = {
       key: "technologies",
       label: "Technologies",
       type: "array",
-      itemFields: [field("iconName", "Icon name", "SiUnity / SiSharp"), field("name", "Name")],
+      itemFields: [field("iconName", "Icon name", "SiPython / SiTensorflow"), field("name", "Name")],
     },
     menu("categories", "Categories (one per line)", categories),
     field("github", "GitHub URL"),

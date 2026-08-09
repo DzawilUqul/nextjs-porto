@@ -13,7 +13,7 @@ export default async function WorksPage() {
         <SectionHeading
           kicker="Portfolio"
           title="All works"
-          description="Every project I've shipped — games, web apps, and research."
+          description="Every project I've shipped — computer vision, NLP, data science, and AI automation."
           align="center"
         />
         <Works projects={projects} />

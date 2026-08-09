@@ -7,8 +7,6 @@ import {
   SiNextdotjs,
   SiTypescript,
   SiTailwindcss,
-  SiUnity,
-  SiSharp,
   SiPython,
   SiFramer,
   SiJavascript,
@@ -22,11 +20,22 @@ import {
   SiMongodb,
   SiPostgresql,
   SiFirebase,
-  SiBlender,
+  SiKeras,
+  SiOnnx,
+  SiOpencv,
+  SiPandas,
+  SiNumpy,
+  SiScikitlearn,
+  SiStreamlit,
+  SiFastapi,
+  SiGooglecolab,
+  SiHuggingface,
+  SiN8N,
+  SiSqlite,
+  SiGoogle,
 } from "react-icons/si";
 // Font Awesome (fa)
 import {
-  FaGamepad,
   FaCamera,
   FaChartLine,
   FaLaptopCode,
@@ -34,6 +43,8 @@ import {
   FaBrain,
   FaRobot,
   FaCode,
+  FaComments,
+  FaDatabase,
 } from "react-icons/fa";
 // Lucide fallback
 import { Code2 } from "lucide-react";
@@ -48,8 +59,6 @@ const iconMap: Record<string, IconType> = {
   SiNextdotjs,
   SiTypescript,
   SiTailwindcss,
-  SiUnity,
-  SiSharp,
   SiPython,
   SiFramer,
   SiJavascript,
@@ -63,9 +72,20 @@ const iconMap: Record<string, IconType> = {
   SiMongodb,
   SiPostgresql,
   SiFirebase,
-  SiBlender,
+  SiKeras,
+  SiOnnx,
+  SiOpencv,
+  SiPandas,
+  SiNumpy,
+  SiScikitlearn,
+  SiStreamlit,
+  SiFastapi,
+  SiGooglecolab,
+  SiHuggingface,
+  SiN8N,
+  SiSqlite,
+  SiGoogle,
   // Font Awesome
-  FaGamepad,
   FaCamera,
   FaChartLine,
   FaLaptopCode,
@@ -73,6 +93,8 @@ const iconMap: Record<string, IconType> = {
   FaBrain,
   FaRobot,
   FaCode,
+  FaComments,
+  FaDatabase,
 };
 
 interface IconMapperProps {

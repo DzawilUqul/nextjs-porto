@@ -6,104 +6,94 @@ import { Education, WorkExperience } from "@/types";
 
 export const educationData: Education[] = [
   {
-    slug: "ugm",
-    title: "Student Exchange at Universitas Gadjah Mada (UGM)",
-    program: "Student Mobility Program",
-    institution: "Universitas Gadjah Mada",
-    period: "12 Feb 2024 - 30 Jul 2024",
+    slug: "udinus",
+    title: "Bachelor of Science in Informatics",
+    program: "Informatics Engineering",
+    institution: "Universitas Dian Nuswantoro",
+    period: "September 2022 - March 2026",
     description:
-      "As part of the Student Mobility program, I had the privilege of joining Universitas Gadjah Mada (UGM), one of Indonesia's most prestigious universities. During my exchange, I immersed myself in a multidisciplinary learning environment and worked on impactful projects that honed my technical skills and addressed real-world challenges.",
-    primaryImage: "/assets/journey/education/ugm/ugm2.webp",
+      "Graduated with an outstanding GPA of 3.97. Specialized in Artificial Intelligence with a proven talent for architecting and implementing end-to-end computer vision solutions — experienced in the full development lifecycle from algorithmic research to deployment, working both independently and within collaborative university teams.",
+    primaryImage: "/assets/journey/experience/gac1.webp",
     galleryImages: [],
     author: "Dzawil Uqul",
-    publishedDate: "30-07-2024",
-    detailsHeading: "Project Completed:",
+    publishedDate: "March 2026",
+    detailsHeading: "Projects & Publications:",
     details: [
       {
-        title: "Elderly Fall Detection System",
+        title: "Final Year Project: Remote Sensing Land Cover Segmentation",
         description:
-          "Developed a system using computer vision and machine learning to detect and alert caregivers of potential falls among the elderly, contributing to better healthcare monitoring.",
-        images: [
-          "/assets/journey/education/ugm/fallDetection1.png",
-          "/assets/journey/education/ugm/fallDetection2.png",
-          "/assets/journey/education/ugm/fallDetection3.png",
-        ],
+          "Deep learning-based semantic segmentation model classifying land cover types from high-resolution remote sensing imagery. Hybrid Swin-UNet + Atrous Spatial Pyramid Pooling (ASPP) architecture for multi-scale feature extraction, evaluated with IoU and Dice coefficient, trained with Lovász-Softmax loss.",
+        images: [],
       },
       {
-        title: "Drug E-Commerce Store",
+        title: "Advancing Automated Nematode Classification: A ConvNeXtV2 Based Approach",
         description:
-          "Designed and implemented a web-based platform for pharmaceutical product purchases, ensuring user-friendly navigation, secure transactions, and reliable order management.",
-        images: [
-          "/assets/journey/education/ugm/wrpl1.png",
-          "/assets/journey/education/ugm/wrpl2.png",
-        ],
+          "Published as first author at the International Seminar on Application for Technology of Information and Communication (iSemantic) — earning the Best Paper Award.",
+        images: [],
       },
       {
-        title: "Cloud-Based Web Music Platform",
+        title: "A Hybrid CBAM Vision Transformer for Retinal Disease Classification (OCT)",
         description:
-          "Created a music streaming application hosted on the cloud, enabling users to upload, share, and play music seamlessly. Integrated backend and frontend features for an engaging user experience.",
-        images: [
-          "/assets/journey/education/ugm/cloud1.png",
-          "/assets/journey/education/ugm/cloud2.png",
-        ],
+          "Co-authored and published at the International Seminar on Application for Technology of Information and Communication.",
+        images: [],
+      },
+      {
+        title: "Integrating LITE into BoT-SORT for Multi-Object Tracking on MOT20",
+        description:
+          "Co-authored and published in KINETIK: Game Technology, Information System, Computer Network, Computing, Electronics, and Control.",
+        images: [],
+      },
+      {
+        title: "Predicting Short-Term Hotel Bookings with an Ablation-Refined XGBoost Model",
+        description:
+          "Co-authored and published at the International Seminar on Application for Technology of Information and Communication.",
+        images: [],
       },
     ],
     footerText:
-      "This exchange program was a transformative experience that allowed me to expand my knowledge, collaborate with talented peers, and apply my skills to meaningful projects.",
-    footerImages: [
-      "/assets/journey/education/ugm/ugm1.webp",
-      "/assets/journey/education/ugm/ugm3.webp",
-    ],
+      "GPA 3.97 · AI specialization · 5 publications including a Best Paper Award.",
   },
   {
     slug: "utem",
-    title: "Student Exchange at Universiti Teknikal Malaysia Melaka (UTeM)",
-    program: "Student Mobility Program",
-    institution: "Universiti Teknikal Malaysia Melaka",
-    period: "6 Oct 2025 - 8 Feb 2026",
+    title: "Student Mobility Program at Universiti Teknikal Malaysia Melaka",
+    program: "Computer Science",
+    institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
+    period: "October 2025 - February 2026",
     description:
-      "As part of the Student Mobility program, I had the privilege of joining Universiti Teknikal Malaysia Melaka (UTeM). During my exchange, I immersed myself in a multidisciplinary learning environment and worked on impactful projects that honed my technical skills and addressed real-world challenges.",
-    primaryImage: "/assets/journey/education/ugm/ugm2.webp",
-    galleryImages: [],
-    author: "Dzawil Uqul",
-    publishedDate: "30-07-2024",
-    detailsHeading: "Project Completed:",
-    details: [
-      {
-        title: "Elderly Fall Detection System",
-        description:
-          "Developed a system using computer vision and machine learning to detect and alert caregivers of potential falls among the elderly, contributing to better healthcare monitoring.",
-        images: [
-          "/assets/journey/education/ugm/fallDetection1.png",
-          "/assets/journey/education/ugm/fallDetection2.png",
-          "/assets/journey/education/ugm/fallDetection3.png",
-        ],
-      },
-      {
-        title: "Drug E-Commerce Store",
-        description:
-          "Designed and implemented a web-based platform for pharmaceutical product purchases, ensuring user-friendly navigation, secure transactions, and reliable order management.",
-        images: [
-          "/assets/journey/education/ugm/wrpl1.png",
-          "/assets/journey/education/ugm/wrpl2.png",
-        ],
-      },
-      {
-        title: "Cloud-Based Web Music Platform",
-        description:
-          "Created a music streaming application hosted on the cloud, enabling users to upload, share, and play music seamlessly. Integrated backend and frontend features for an engaging user experience.",
-        images: [
-          "/assets/journey/education/ugm/cloud1.png",
-          "/assets/journey/education/ugm/cloud2.png",
-        ],
-      },
+      "Participated in an international mobility program focusing on advanced computer science studies and remote sensing research, expanding my research experience in an international academic environment.",
+    primaryImage: "/assets/journey/education/utem/iloveutem.webp",
+    galleryImages: [
+      "/assets/journey/education/utem/afterppt.webp",
+      "/assets/journey/education/utem/iloveutem.webp",
+      "/assets/journey/education/utem/lastday.webp",
+      "/assets/journey/education/utem/presentation.webp",
     ],
+    author: "Dzawil Uqul",
+    publishedDate: "February 2026",
     footerText:
-      "This exchange program was a transformative experience that allowed me to expand my knowledge, collaborate with talented peers, and apply my skills to meaningful projects.",
+      "An international mobility program focused on advanced computer science and remote sensing research.",
     footerImages: [
+      "/assets/journey/education/utem/presentation.webp",
+      "/assets/journey/education/utem/lastday.webp",
+    ],
+  },
+  {
+    slug: "ugm",
+    title: "Student Mobility Program at Universitas Gadjah Mada",
+    program: "Computer Science",
+    institution: "Universitas Gadjah Mada",
+    period: "February 2024 - June 2024",
+    description:
+      "Completed an inbound student mobility program at Universitas Gadjah Mada, achieving a GPA of 3.64.",
+    primaryImage: "/assets/journey/education/ugm/ugm2.webp",
+    galleryImages: [
       "/assets/journey/education/ugm/ugm1.webp",
       "/assets/journey/education/ugm/ugm3.webp",
     ],
+    author: "Dzawil Uqul",
+    publishedDate: "June 2024",
+    footerText:
+      "An inbound mobility program completing advanced computer science coursework with a GPA of 3.64.",
   },
 ];
 
@@ -113,60 +103,65 @@ export const educationData: Education[] = [
 
 export const experienceData: WorkExperience[] = [
   {
-    slug: "bimbingan-karir",
-    title: "Teaching Assistant in 'Bimbingan Karir Bengkel Koding'",
-    program: "Research Assistant - Bengkel Koding (Data Science Workshop)",
-    company: "Bengkel Koding",
-    period: "18 Nov 2024 - 11 Jan 2025",
+    slug: "front-end-developer-udinus",
+    title: "Front End Developer",
+    program: "Internship",
+    company: "Universitas Dian Nuswantoro",
+    period: "April 2024 - June 2025",
     description:
-      "As a Research Assistant at Bengkel Koding, I was entrusted with guiding students in the Data Science Workshop, a part of the Career Guidance course. My responsibilities included developing structured learning materials that covered fundamental to advanced Data Science concepts, incorporating case studies, and preparing students for the Lembaga Sertifikasi Profesi (LSP) Data Science certification exam. Beyond material development, I actively assisted students through in-person and online consultations, helping them with assignments, clarifying complex topics, and providing feedback to strengthen their understanding. Through this role, I was able to support students in their learning journey while refining my own expertise in Data Science education and mentorship.",
-    primaryImage: "/assets/journey/experience/bk1.jpeg",
+      "Contributed to the development of the web interface for the Facial Recognition Attendance & Duration Tracking System project, ensuring a seamless user experience for displaying live employee attendance status and work duration data.",
+    primaryImage: "/assets/journey/experience/IMG_5955_result.jpg",
     galleryImages: [],
     technologies: [
-      { name: "Python", iconName: "SiPython" },
-      { name: "Data Science", iconName: "FaChartLine" },
+      { name: "React", iconName: "SiReact" },
+      { name: "Next.js", iconName: "SiNextdotjs" },
     ],
     author: "Dzawil Uqul",
-    publishedDate: "18 Nov 2024 - 11 Jan 2025",
+    publishedDate: "April 2024 - June 2025",
     detailsHeading: "Work's Done:",
     details: [
       {
-        title: "Developed structured learning materials for the Data Science Workshop",
+        title: "Live attendance dashboard",
         description:
-          "The materials included case studies and exercises to help students apply theoretical knowledge to real-world scenarios.",
-        images: [
-          "/assets/journey/experience/kidney1.png",
-          "/assets/journey/experience/kidney2.png",
-        ],
-      },
-      {
-        title: "Prepared students for the Lembaga Sertifikasi Profesi (LSP) Data Science certification exam.",
-        description:
-          "I guided students in understanding the exam's requirements and helped them practice with mock exams.",
-        images: [
-          "/assets/journey/experience/bk1.jpeg",
-          "/assets/journey/experience/bk2.jpeg",
-        ],
-      },
-      {
-        title: "Assisted students through in-person and online consultations",
-        description:
-          "I provided guidance on assignments, clarified complex topics, and gave feedback to help students improve their understanding.",
-        images: [
-          "/assets/journey/experience/bk3.jpeg",
-          "/assets/journey/experience/bk4.jpeg",
-        ],
+          "Built the web frontend consuming REST APIs to display live employee attendance status and work duration data.",
+        images: [],
       },
     ],
   },
   {
-    slug: "bengkel-koding",
-    title: "Research Assistant at Bengkel Koding",
-    program: "Internship at Bengkel Koding",
-    company: "Bengkel Koding",
-    period: "6 Apr 2024 - 21 Jun 2025",
+    slug: "research-assistant-udinus",
+    title: "Research Assistant",
+    program: "Academic Internship",
+    company: "Universitas Dian Nuswantoro",
+    period: "October 2024 - June 2025",
     description:
-      "In my role as a Research Assistant at Bengkel Koding, a flagship program of the Informatics Engineering S1 program at Universitas Dian Nuswantoro, I contributed to developing a facial recognition-based attendance model combined with duration tracking using computer vision technology on the Jetson Nano. The system was designed not only to identify employee attendance at check-in but also to track their presence continuously during working hours. Additionally, I played a key role in the creation of a research proposal titled 'Implementing Deep Learning for Real-Time Presence Recognition and Detection in the Workplace' alongside a lecturer. This proposal suggests leveraging deep learning algorithms to improve the accuracy, security, and efficiency of attendance management in the workplace. Bengkel Koding also offers a platform for LMS-based learning, assisting students in preparing for LSP certification exams and developing technical and non-technical skills, including programming and teamwork. I had the opportunity to contribute to the development of learning materials and assist students in understanding complex concepts in data science and machine learning. I also supported students in their learning journey by providing guidance on assignments, clarifying complex topics, and giving feedback to help them improve their understanding. Through this program, I was able to contribute to both technological advancements and research in the field of computer vision and deep learning.",
+      "Partnered with lecturers and research team members to execute experiments, optimize model performance, and contribute to research outcomes in multi-object tracking and computer vision. Served as a core assistant in the preparation and structuring of academic Computer Vision research papers.",
+    primaryImage: "/assets/journey/education/ugm/fallDetection2.png",
+    galleryImages: [],
+    technologies: [
+      { name: "Python", iconName: "SiPython" },
+      { name: "Computer Vision", iconName: "FaCamera" },
+    ],
+    author: "Dzawil Uqul",
+    publishedDate: "October 2024 - June 2025",
+    detailsHeading: "Work's Done:",
+    details: [
+      {
+        title: "Research experiments",
+        description:
+          "Executed experiments and optimized model performance in multi-object tracking and computer vision, and co-authored academic research papers.",
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: "data-scientist-udinus",
+    title: "Data Scientist",
+    program: "Internship",
+    company: "Universitas Dian Nuswantoro",
+    period: "April 2024 - June 2025",
+    description:
+      "Contributed to the research, development, and architectural design of object detection and person tracking models deployed for the Facial Recognition Attendance & Duration Tracking System.",
     primaryImage: "/assets/journey/experience/bengkod1.jpeg",
     galleryImages: [
       "/assets/journey/experience/bengkod1.jpeg",
@@ -175,26 +170,67 @@ export const experienceData: WorkExperience[] = [
     ],
     technologies: [
       { name: "Python", iconName: "SiPython" },
-      { name: "Computer Vision", iconName: "FaCamera" },
-      { name: "Deep Learning", iconName: "FaBrain" },
+      { name: "OpenCV", iconName: "SiOpencv" },
+      { name: "ONNX", iconName: "SiOnnx" },
+      { name: "CUDA", iconName: "SiNvidia" },
     ],
     author: "Dzawil Uqul",
-    publishedDate: "6 Apr 2024 - 21 Jun 2025",
+    publishedDate: "April 2024 - June 2025",
+    detailsHeading: "Work's Done:",
+    details: [
+      {
+        title: "Detection & tracking models",
+        description:
+          "Researched and architected object detection and person tracking models (DeepSort, MobileNet) deployed on Jetson Nano.",
+        images: [],
+      },
+    ],
     footerImages: [
-      "/assets/journey/experience/bengkod1.jpeg",
       "/assets/journey/experience/bengkod2.jpeg",
       "/assets/journey/experience/bengkod3.jpeg",
     ],
   },
   {
-    slug: "sedes",
-    title: "Teaching Assistant at Sedes Sapientiae High School (SMA SEDES)",
-    program: "Sedes Sapientiae High School",
-    company: "Sedes Sapientiae High School",
-    period: "10 Dec 2024 - 11 Dec 2024",
+    slug: "teaching-assistant-data-science",
+    title: "Teaching Assistant - Bengkel Koding Data Science",
+    program: "Academic Internship",
+    company: "Universitas Dian Nuswantoro",
+    period: "November 2024 - June 2025",
     description:
-      "I had the opportunity to be a Teaching Assistant at Sedes Sapientiae High School, where I assisted my lecturer in teaching high school students about AI and data science. As part of the learning process, we worked on a project focused on diabetes prediction, applying machine learning techniques to analyze health data. To further share our insights and inspire more students, I presented our project at Bengkel Koding in Udinus. This experience allowed me to contribute to AI education at an early stage while refining my ability to explain complex concepts in a simple and engaging way.",
-    primaryImage: "/assets/journey/experience/sedes1.webp",
+      "Responsible for compiling materials, designing exercises, and administering exams for students taking the Bengkel Koding Data Science course. Developed and taught a comprehensive curriculum, created practical assignments using diverse datasets, and successfully prepared students for the Professional Certification (LSP) exam through targeted instruction and simulations.",
+    primaryImage: "/assets/journey/experience/bk1.jpeg",
+    galleryImages: [
+      "/assets/journey/experience/bk1.jpeg",
+      "/assets/journey/experience/bk2.jpeg",
+      "/assets/journey/experience/bk3.jpeg",
+      "/assets/journey/experience/bk4.jpeg",
+    ],
+    technologies: [
+      { name: "Python", iconName: "SiPython" },
+      { name: "Data Science", iconName: "FaChartLine" },
+    ],
+    author: "Dzawil Uqul",
+    publishedDate: "November 2024 - June 2025",
+    detailsHeading: "Work's Done:",
+    details: [
+      {
+        title: "Curriculum & exam preparation",
+        description:
+          "Designed exercises and exams, and prepared students for the LSP Data Science certification through targeted instruction and simulations.",
+        images: [],
+      },
+    ],
+    footerImages: ["/assets/journey/experience/bk3.jpeg", "/assets/journey/experience/bk4.jpeg"],
+  },
+  {
+    slug: "guest-speaker-sedes",
+    title: "Guest Speaker - AI Application Development Workshop",
+    program: "AI Application Development Workshop",
+    company: "Sedes Sapientiae High School",
+    period: "December 2024",
+    description:
+      "Delivered an engaging presentation on fundamental Artificial Intelligence concepts and their real-world applications to high school students. Facilitated a hands-on workshop, guiding students through the process of developing a basic AI-powered web application.",
+    primaryImage: "/assets/journey/experience/sedes1.jpg",
     galleryImages: [
       "/assets/journey/experience/sedes1.webp",
       "/assets/journey/experience/sedes2.webp",
@@ -205,82 +241,8 @@ export const experienceData: WorkExperience[] = [
       { name: "AI", iconName: "FaBrain" },
     ],
     author: "Dzawil Uqul",
-    publishedDate: "10 Dec 2024 - 11 Dec 2024",
-    footerImages: [
-      "/assets/journey/experience/sedes1.webp",
-      "/assets/journey/experience/sedes2.webp",
-      "/assets/journey/experience/sedes3.jpeg",
-    ],
-  },
-  {
-    slug: "btng-2024",
-    title: "Teaching Assistant BTNG 2024 - Game Division",
-    program: "Dian Nuswantoro Computer Club (DNCC)",
-    company: "DNCC",
-    period: "2024",
-    description:
-      "As a Teaching Assistant in the Game Division for BTNG 2024 at DNCC, I taught Object-Oriented Programming (OOP) in C# and Unity Essentials to new students at Udinus. My role involved introducing core programming concepts, helping students understand how to structure their code using OOP principles, and guiding them through Unity's fundamental workflows. I also assisted students in troubleshooting their projects and applying best practices in game development. This experience allowed me to refine my teaching skills while supporting aspiring game developers in their learning journey.",
-    primaryImage: "/assets/journey/experience/btng2024-1.webp",
-    galleryImages: [],
-    technologies: [
-      { name: "Unity", iconName: "SiUnity" },
-      { name: "C#", iconName: "SiSharp" },
-    ],
-    author: "Dzawil Uqul",
-    publishedDate: "01 February 2025",
-  },
-  {
-    slug: "btng-2023",
-    title: "Teaching Assistant BTNG 2023 - Game Division",
-    program: "Dian Nuswantoro Computer Club (DNCC)",
-    company: "DNCC",
-    period: "2023",
-    description:
-      "As a Teaching Assistant in the Game Division for BTNG 2023 at DNCC, I had the opportunity to guide new students at Udinus in their first steps into game development. I taught them how to create a basic 3D Flappy Bird game, introducing fundamental concepts of Unity, game physics, and basic scripting. My role involved not only explaining technical aspects but also helping students troubleshoot issues and understand the logic behind game mechanics. This experience strengthened my teaching skills and deepened my passion for mentoring aspiring game developers.",
-    primaryImage: "/assets/journey/experience/btng2023-1.webp",
-    galleryImages: [
-      "/assets/journey/experience/btng2023-1.webp",
-      "/assets/journey/experience/btng2023-2.webp",
-    ],
-    technologies: [
-      { name: "Unity", iconName: "SiUnity" },
-      { name: "C#", iconName: "SiSharp" },
-    ],
-    author: "Dzawil Uqul",
-    publishedDate: "01 February 2025",
-    footerImages: [
-      "/assets/journey/experience/btng2023-1.webp",
-      "/assets/journey/experience/btng2023-2.webp",
-    ],
-  },
-  {
-    slug: "gac",
-    title: "GAC Mech AI",
-    program: "Internship at Game AI Code (GAC)",
-    company: "Game AI Code (GAC)",
-    period: "2024",
-    description:
-      "In my contribution to the Game AI Code (GAC) project, I developed key gameplay mechanics, including player and enemy health systems, a battle timer to regulate combat duration, and a movement path mechanism. Additionally, I enhanced the game's visual experience by implementing VFX from the Unity Asset Store. Through this project, I deepened my understanding of game AI, system design, and real-time effects integration in Unity.",
-    primaryImage: "/assets/journey/experience/gac1.webp",
-    galleryImages: [
-      "/assets/journey/experience/gac1.webp",
-      "/assets/journey/experience/gac2.webp",
-      "/assets/journey/experience/gac3.webp",
-    ],
-    technologies: [
-      { name: "Unity", iconName: "SiUnity" },
-      { name: "C#", iconName: "SiSharp" },
-      { name: "Game AI", iconName: "FaRobot" },
-    ],
-    author: "Dzawil Uqul",
-    publishedDate: "01 February 2025",
-    github: "https://github.com/gac-research-club",
-    relatedLink: "https://gaclab.com/",
-    footerImages: [
-      "/assets/journey/experience/gac1.webp",
-      "/assets/journey/experience/gac2.webp",
-      "/assets/journey/experience/gac3.webp",
-    ],
+    publishedDate: "December 2024",
+    footerImages: ["/assets/journey/experience/sedes2.webp", "/assets/journey/experience/sedes3.jpeg"],
   },
 ];
 
