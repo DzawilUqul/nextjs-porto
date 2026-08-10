@@ -64,7 +64,7 @@ const Hero: React.FC<HeroProps> = ({ hero, stats, skills }) => {
               <ScrollLink to="contact" smooth={true} duration={700} offset={-72}>
                 <button className="btn btn-accent">{hero.primaryCta.label}</button>
               </ScrollLink>
-              <ScrollLink to="work" smooth={true} duration={700} offset={-72}>
+              <ScrollLink to="works" smooth={true} duration={700} offset={-72}>
                 <button className="btn btn-outline">{hero.secondaryCta.label}</button>
               </ScrollLink>
             </div>
