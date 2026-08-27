@@ -118,9 +118,7 @@ export default function PortfolioItem({ data }: PortfolioItemProps) {
             </div>
 
             {/* Description */}
-            <p className="text-base leading-relaxed text-justify">
-              {data.description}
-            </p>
+            <p className="text-base leading-relaxed text-justify" dangerouslySetInnerHTML={{ __html: data.description.replace(/\n/g, '<br />') }} />
 
             {/* Technologies (Project / WorkExperience) */}
             {(isProject(data) || isWorkExperience(data)) &&
@@ -239,7 +237,7 @@ function DetailSection({ detail }: { detail: ContentDetail }) {
   return (
     <div>
       <h3 className="text-lg font-semibold mb-2">{detail.title}</h3>
-      <p className="text-justify">{detail.description}</p>
+      <p className="text-justify" dangerouslySetInnerHTML={{ __html: detail.description.replace(/\n/g, '<br />') }} />
       {detail.images.length > 0 && (
         <div className="flex flex-col lg:flex-row items-center justify-center gap-5 my-5">
           {detail.images.map((img, i) => (

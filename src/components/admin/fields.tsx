@@ -80,15 +80,21 @@ function SimpleField({ field, value, onChange }: FieldProps) {
   }
 
   if (field.type === "list") {
+    const listValue = Array.isArray(value) ? value : value ? String(value).split("\n") : [];
     return (
       <div>
         <label className={labelClass}>{field.label}</label>
         <textarea
           className={cn(inputClass, "min-h-[110px] resize-y")}
           placeholder={"One per line" + (field.options ? `  ·  allowed: ${field.options.join(", ")}` : "")}
-          value={Array.isArray(value) ? value.join("\n") : ""}
+          value={listValue.join("\n")}
           onChange={(e) =>
-            onChange(e.target.value.split("\n").map((l) => l.trim()).filter(Boolean))
+            onChange(
+              e.target.value
+                .split("\n")
+                .map((l) => l.trim())
+                .filter(Boolean)
+            )
           }
         />
         {field.options && (
