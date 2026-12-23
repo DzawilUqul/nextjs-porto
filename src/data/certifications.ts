@@ -13,7 +13,7 @@ export const certificationData: Certification[] = [
     credential: "62015 25115 007332 2025 (Reg. TIK 1159 000461 2025)",
     description:
       "Nationally recognized certification validating competency in core data science methodologies — collecting data, studying data, validating data, determining data objects, constructing data, determining data labels, and constructing machine learning models.",
-    primaryImage: "/assets/certificates/BelajarDasarDS.jpg",
+    primaryImage: "",
     galleryImages: [],
     categories: ["Data Science"],
     author: "Dzawil Uqul",
@@ -26,7 +26,7 @@ export const certificationData: Certification[] = [
     date: "October 2025",
     description:
       "Official industrial certification verifying expertise in professional data science applications and analytical problem solving.",
-    primaryImage: "/assets/certificates/BelajarDasarAI.jpg",
+    primaryImage: "",
     galleryImages: [],
     categories: ["Data Science"],
     author: "Dzawil Uqul",
@@ -39,7 +39,7 @@ export const certificationData: Certification[] = [
     date: "May 2026",
     description:
       "Advanced training for AI/ML/DL engineers focusing on custom deep learning architectures using TensorFlow — low-level tensor manipulation, custom layers, distributed training, advanced computer vision, NLP, recommendation systems, and probabilistic time series forecasting.",
-    primaryImage: "/assets/certificates/BelajarDasarAI.jpg",
+    primaryImage: "",
     galleryImages: [],
     categories: ["Deep Learning", "AI"],
     author: "Dzawil Uqul",
@@ -52,7 +52,7 @@ export const certificationData: Certification[] = [
     date: "January 2026 - February 2026",
     description:
       "Comprehensive training for Machine Learning Engineers on developing deep learning projects for text and image processing — fundamental neural networks with TensorFlow and Keras, practical NLP implementations, Reinforcement Learning, Generative AI, and deployment strategies.",
-    primaryImage: "/assets/certificates/BelajarDasarDS.jpg",
+    primaryImage: "",
     galleryImages: [],
     categories: ["Deep Learning", "AI"],
     author: "Dzawil Uqul",
@@ -62,14 +62,14 @@ export const certificationData: Certification[] = [
     slug: "belajar-dasar-sql-dicoding",
     title: "Belajar Dasar Structured Query Language (SQL)",
     issuer: "Dicoding Indonesia",
-    date: "September 2027 - October 2027",
+    date: "September 30, 2024",
     description:
       "Comprehensive training on relational database concepts and SQL operations — table structure design using Data Definition Language (DDL) and information management using Data Manipulation Language (DML), including complex queries, data filtering, aggregations, and table JOINs.",
     primaryImage: "/assets/certificates/BelajarDasarSQL.jpg",
     galleryImages: [],
     categories: ["Database", "SQL"],
     author: "Dzawil Uqul",
-    publishedDate: "October 2027",
+    publishedDate: "September 30, 2024",
   },
   {
     slug: "getting-started-deep-learning-nvidia",
@@ -98,10 +98,3 @@ export const certificationData: Certification[] = [
     publishedDate: "June 2024",
   },
 ];
-
-/**
- * Look up a certification by its slug.
- */
-export function getCertificationBySlug(slug: string): Certification | undefined {
-  return certificationData.find((c) => c.slug === slug);
-}

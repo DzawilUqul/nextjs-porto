@@ -1,7 +1,4 @@
-/**
- * Centralized data re-exports.
- * Import from "@/data" to access all data and helpers.
- */
-export { projectsData, getProjectBySlug } from "./projects";
-export { educationData, experienceData, getEducationBySlug, getExperienceBySlug } from "./journey";
-export { certificationData, getCertificationBySlug } from "./certifications";
+/** Built-in content: the fallback when no database is connected. */
+export { projectsData } from "./projects";
+export { educationData, experienceData } from "./journey";
+export { certificationData } from "./certifications";

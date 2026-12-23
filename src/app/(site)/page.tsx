@@ -1,56 +1,77 @@
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import About from "@/components/About";
-import Journey from "@/components/Journey";
-import Works from "@/components/Works/Works";
-import Certificates from "@/components/Certificates";
-import Contact from "@/components/Contact";
+import Link from "next/link";
+import Credentials from "@/components/journey/Credentials";
+import Timeline from "@/components/journey/Timeline";
+import About from "@/components/site/About";
+import Contact from "@/components/site/Contact";
+import Hero from "@/components/site/Hero";
+import SelectedWork from "@/components/site/SelectedWork";
+import Services from "@/components/site/Services";
 import {
-  getHero,
-  getStats,
-  getSkills,
-  getServices,
   getAbout,
-  getExperiences,
-  getEducations,
   getCertifications,
-  getProjects,
-  getCertificates,
   getContact,
-  getSite,
+  getEducations,
+  getExperiences,
+  getHero,
+  getProjects,
+  getServices,
+  getSkills,
+  getStats,
 } from "@/lib/content";
 
 export default async function Home() {
-  const [hero, stats, skills, services, about, experiences, educations, certifications, projects, certificates, contact, site] =
+  const [hero, stats, projects, services, skills, about, experiences, educations, certifications, contact] =
     await Promise.all([
       getHero(),
       getStats(),
-      getSkills(),
+      getProjects(),
       getServices(),
+      getSkills(),
       getAbout(),
       getExperiences(),
       getEducations(),
       getCertifications(),
-      getProjects(),
-      getCertificates(),
       getContact(),
-      getSite(),
     ]);
 
   return (
     <>
-      <Hero hero={hero} stats={stats} skills={skills} />
-      <Services services={services} />
+      <Hero hero={hero} stats={stats} />
+      <SelectedWork projects={projects} />
+      <Services services={services} skills={skills} projects={projects} />
       <About about={about} />
-      <Journey
-        experiences={experiences}
-        educations={educations}
-        certifications={certifications}
-        sliced
-      />
-      <Works projects={projects} sliced />
-      <Certificates certificates={certificates} />
-      <Contact contact={contact} socials={site.socials} />
+
+      <section aria-labelledby="journey-title" className="border-t py-16 lg:py-24">
+        <div className="container">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 id="journey-title" className="title">
+              Work and education
+            </h2>
+            <Link href="/journey" className="link">
+              See the full journey
+            </Link>
+          </div>
+          <Timeline experiences={experiences} educations={educations} />
+        </div>
+      </section>
+
+      {certifications.length > 0 && (
+        <section aria-labelledby="certificates-title" className="border-t py-16 lg:py-24">
+          <div className="container">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <h2 id="certificates-title" className="title">
+                Certificates
+              </h2>
+              <Link href="/journey#certificates" className="link">
+                See the certificate scans
+              </Link>
+            </div>
+            <Credentials certifications={certifications} />
+          </div>
+        </section>
+      )}
+
+      <Contact contact={contact} />
     </>
   );
 }

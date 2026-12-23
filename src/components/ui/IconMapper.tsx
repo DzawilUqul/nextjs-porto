@@ -1,5 +1,3 @@
-"use client";
-
 import { IconType } from "react-icons";
 // Simple Icons (si)
 import {
@@ -33,6 +31,20 @@ import {
   SiN8N,
   SiSqlite,
   SiGoogle,
+  // Enterprise / platform stack
+  SiSalesforce,
+  SiGooglesheets,
+  SiGooglecloud,
+  SiCloudflareworkers,
+  SiVite,
+  SiOpenai,
+  SiGmail,
+  SiNginx,
+  SiPrisma,
+  SiShopify,
+  SiGoogleanalytics,
+  SiGoogleads,
+  SiNvidia,
 } from "react-icons/si";
 // Font Awesome (fa)
 import {
@@ -45,9 +57,28 @@ import {
   FaCode,
   FaComments,
   FaDatabase,
+  // Enterprise / platform stack
+  FaFilePdf,
+  FaFileExcel,
+  FaBell,
+  FaEnvelope,
+  FaShieldAlt,
+  FaLock,
+  FaSync,
+  FaServer,
+  FaNetworkWired,
+  FaLayerGroup,
+  FaQrcode,
+  FaTags,
+  FaIndustry,
+  FaUsers,
+  FaCalendarCheck,
+  FaSearch,
+  FaGlobe,
+  FaCubes,
+  FaClipboardCheck,
 } from "react-icons/fa";
-// Lucide fallback
-import { Code2 } from "lucide-react";
+import { FiCode } from "react-icons/fi";
 
 /**
  * Registry of icon-name → react-icons component.
@@ -85,6 +116,20 @@ const iconMap: Record<string, IconType> = {
   SiN8N,
   SiSqlite,
   SiGoogle,
+  // Enterprise / platform stack
+  SiSalesforce,
+  SiGooglesheets,
+  SiGooglecloud,
+  SiCloudflareworkers,
+  SiVite,
+  SiOpenai,
+  SiGmail,
+  SiNginx,
+  SiPrisma,
+  SiShopify,
+  SiGoogleanalytics,
+  SiGoogleads,
+  SiNvidia,
   // Font Awesome
   FaCamera,
   FaChartLine,
@@ -95,7 +140,30 @@ const iconMap: Record<string, IconType> = {
   FaCode,
   FaComments,
   FaDatabase,
+  // Enterprise / platform stack
+  FaFilePdf,
+  FaFileExcel,
+  FaBell,
+  FaEnvelope,
+  FaShieldAlt,
+  FaLock,
+  FaSync,
+  FaServer,
+  FaNetworkWired,
+  FaLayerGroup,
+  FaQrcode,
+  FaTags,
+  FaIndustry,
+  FaUsers,
+  FaCalendarCheck,
+  FaSearch,
+  FaGlobe,
+  FaCubes,
+  FaClipboardCheck,
 };
+
+/** Icon names offered in the admin. */
+export const iconNames = Object.keys(iconMap).sort();
 
 interface IconMapperProps {
   name: string;
@@ -106,12 +174,12 @@ interface IconMapperProps {
 /**
  * Resolves a string icon name (e.g. "SiReact") to the actual
  * react-icons component and renders it.
- * Falls back to a generic Code2 icon for unknown names.
+ * Falls back to a generic FiCode icon for unknown names.
  */
 export default function IconMapper({ name, size = 16, className }: IconMapperProps) {
   const Icon = iconMap[name];
   if (!Icon) {
-    return <Code2 size={size} className={className} />;
+    return <FiCode size={size} className={className} aria-hidden="true" />;
   }
-  return <Icon size={size} className={className} />;
+  return <Icon size={size} className={className} aria-hidden="true" />;
 }

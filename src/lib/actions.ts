@@ -1,7 +1,8 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   createSessionToken,
   SESSION_COOKIE,
@@ -9,8 +10,9 @@ import {
   isAuthConfigured,
 } from "@/lib/session";
 import { getSession } from "@/lib/auth";
-import { writeContentSection } from "@/lib/supabase";
-import { invalidateContentCache, getAllContentKeys } from "@/lib/content";
+import { CONTENT_TAG, writeContentSection } from "@/lib/supabase";
+import { schemas } from "@/lib/schemas";
+import { cleanSection, validateSection } from "@/lib/validate";
 
 // ── Auth ────────────────────────────────────────────────────
 
@@ -22,8 +24,7 @@ export async function loginAction(
 ): Promise<LoginState> {
   if (!isAuthConfigured()) {
     return {
-      error:
-        "Admin is not configured. Add ADMIN_PASSWORD and ADMIN_SESSION_SECRET to your environment.",
+      error: "Sign-in is not set up. Add ADMIN_PASSWORD and ADMIN_SESSION_SECRET to the environment, then restart.",
     };
   }
 
@@ -31,7 +32,7 @@ export async function loginAction(
   const expected = process.env.ADMIN_PASSWORD as string;
 
   if (password !== expected) {
-    return { error: "Invalid password. Please try again." };
+    return { error: "That password is not correct." };
   }
 
   const token = await createSessionToken();
@@ -43,11 +44,12 @@ export async function loginAction(
     maxAge: SESSION_TTL_SECONDS,
   });
 
-  return {};
+  redirect("/admin");
 }
 
 export async function logoutAction(): Promise<void> {
   cookies().delete(SESSION_COOKIE);
+  redirect("/admin/login");
 }
 
 // ── Content ────────────────────────────────────────────────
@@ -57,23 +59,22 @@ export async function saveSectionAction(
   data: unknown
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await getSession();
-  if (!session) return { ok: false, error: "Unauthorized — please log in again." };
+  if (!session) return { ok: false, error: "Your session has ended. Sign in again in another tab, then save." };
 
-  const validKeys = getAllContentKeys();
-  if (!validKeys.includes(key)) {
-    return { ok: false, error: `Unknown section key "${key}".` };
-  }
+  const schema = Object.prototype.hasOwnProperty.call(schemas, key) ? schemas[key] : undefined;
+  if (!schema) return { ok: false, error: `There is no section called "${key}".` };
+
+  const problems = validateSection(schema, data);
+  if (problems.length > 0) return { ok: false, error: problems[0].message };
 
   try {
-    await writeContentSection(key, data);
+    await writeContentSection(key, cleanSection(schema, data));
   } catch (err) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : "Failed to save section.",
-    };
+    console.error(err);
+    return { ok: false, error: "Storage did not answer. Your text is still here, so try again in a moment." };
   }
 
-  invalidateContentCache();
+  revalidateTag(CONTENT_TAG);
   revalidatePath("/", "layout");
   return { ok: true };
 }

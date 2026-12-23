@@ -17,7 +17,7 @@ export const educationData: Education[] = [
     galleryImages: [],
     author: "Dzawil Uqul",
     publishedDate: "March 2026",
-    detailsHeading: "Projects & Publications:",
+    detailsHeading: "Projects and publications",
     details: [
       {
         title: "Final Year Project: Remote Sensing Land Cover Segmentation",
@@ -103,6 +103,50 @@ export const educationData: Education[] = [
 
 export const experienceData: WorkExperience[] = [
   {
+    slug: "it-automation-engineer-infashion",
+    title: "IT & Automation Engineer",
+    program: "",
+    company: "PT Infashion",
+    period: "September 2026 - Present",
+    description:
+      "I build the systems that connect sales, factory and business data at an Indonesian knitwear exporter for the US: Salesforce and Shopify integrations, real-time data sync, automation, and AI-assisted tools used daily by PPIC, sales reps and management.",
+    primaryImage: "",
+    galleryImages: [],
+    technologies: [
+      { name: "Python", iconName: "SiPython" },
+      { name: "FastAPI", iconName: "SiFastapi" },
+      { name: "React", iconName: "SiReact" },
+      { name: "PostgreSQL", iconName: "SiPostgresql" },
+      { name: "Salesforce", iconName: "SiSalesforce" },
+      { name: "Shopify", iconName: "SiShopify" },
+      { name: "Docker", iconName: "SiDocker" },
+    ],
+    author: "Dzawil Uqul",
+    publishedDate: "September 2026 - Present",
+    detailsHeading: "What I do",
+    details: [
+      {
+        title: "Data and integrations",
+        description:
+          "A 76-table data platform that brings orders, traffic and ad spend into one database, and a sync that copies about 74,000 wholesale orders from Salesforce within seconds of a change.",
+        images: [],
+      },
+      {
+        title: "Automation that people approve",
+        description:
+          "Payment reminders that never send the same email twice. AI reads the dates customers ask for, and a person makes every decision.",
+        images: [],
+      },
+      {
+        title: "Internal tools",
+        description:
+          "A 21-page dashboard for production planning, a web order form with a live product catalog, and an HR platform for about 300 employees. [See the projects](/works?q=Infashion)",
+        images: [],
+      },
+    ],
+    footerText: "AI proposes, humans approve.",
+  },
+  {
     slug: "front-end-developer-udinus",
     title: "Front End Developer",
     program: "Internship",
@@ -118,7 +162,7 @@ export const experienceData: WorkExperience[] = [
     ],
     author: "Dzawil Uqul",
     publishedDate: "April 2024 - June 2025",
-    detailsHeading: "Work's Done:",
+    detailsHeading: "What I did",
     details: [
       {
         title: "Live attendance dashboard",
@@ -144,7 +188,7 @@ export const experienceData: WorkExperience[] = [
     ],
     author: "Dzawil Uqul",
     publishedDate: "October 2024 - June 2025",
-    detailsHeading: "Work's Done:",
+    detailsHeading: "What I did",
     details: [
       {
         title: "Research experiments",
@@ -176,7 +220,7 @@ export const experienceData: WorkExperience[] = [
     ],
     author: "Dzawil Uqul",
     publishedDate: "April 2024 - June 2025",
-    detailsHeading: "Work's Done:",
+    detailsHeading: "What I did",
     details: [
       {
         title: "Detection & tracking models",
@@ -211,7 +255,7 @@ export const experienceData: WorkExperience[] = [
     ],
     author: "Dzawil Uqul",
     publishedDate: "November 2024 - June 2025",
-    detailsHeading: "Work's Done:",
+    detailsHeading: "What I did",
     details: [
       {
         title: "Curriculum & exam preparation",
@@ -245,17 +289,3 @@ export const experienceData: WorkExperience[] = [
     footerImages: ["/assets/journey/experience/sedes2.webp", "/assets/journey/experience/sedes3.jpeg"],
   },
 ];
-
-/**
- * Look up an education entry by its slug.
- */
-export function getEducationBySlug(slug: string): Education | undefined {
-  return educationData.find((e) => e.slug === slug);
-}
-
-/**
- * Look up a work experience entry by its slug.
- */
-export function getExperienceBySlug(slug: string): WorkExperience | undefined {
-  return experienceData.find((e) => e.slug === slug);
-}

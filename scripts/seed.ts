@@ -1,11 +1,16 @@
 /**
- * Seed script — pushes the embedded defaults + current data files
- * into Supabase as keyed JSON documents.
+ * Moves the built-in content into Supabase.
  *
- * Usage: npm run seed
- * Requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env
+ *   npm run seed                     upload sections that do not exist yet
+ *   npm run seed -- --fill           list the fields the redesign added that are still empty
+ *   npm run seed -- --new            list built-in projects and jobs that Supabase does not have
  *
- * Prerequisite SQL (run once in the Supabase SQL editor):
+ * Add --write to --fill or --new to save the result. Values that are already
+ * in Supabase never change.
+ *
+ * Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.
+ *
+ * Run this once in the Supabase SQL editor first:
  *
  *   create table if not exists content (
  *     key        text primary key,
@@ -19,75 +24,87 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
 
-import {
-  defaultSite,
-  defaultHero,
-  defaultAbout,
-  defaultServices,
-  defaultStats,
-  defaultSkills,
-  defaultCertificates,
-  defaultContact,
-} from "../src/lib/defaults";
-import { projectsData } from "../src/data/projects";
-import { educationData, experienceData } from "../src/data/journey";
-import { certificationData } from "../src/data/certifications";
-import {
-  isSupabaseConfigured,
-  writeContentSection,
-  readContentSection,
-} from "../src/lib/supabase";
+import { contentDefaults } from "../src/lib/defaults";
+import { isSupabaseConfigured, readContentSection, writeContentSection } from "../src/lib/supabase";
 
-const records: Record<string, unknown> = {
-  site: defaultSite,
-  hero: defaultHero,
-  about: defaultAbout,
-  services: defaultServices,
-  stats: defaultStats,
-  skills: defaultSkills,
-  certificates: defaultCertificates,
-  contact: defaultContact,
-  projects: projectsData,
-  educations: educationData,
-  experiences: experienceData,
-  certifications: certificationData,
-};
+type Rec = Record<string, unknown>;
 
-async function main(): Promise<void> {
-  if (!isSupabaseConfigured()) {
-    console.error("✗ SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set.");
-    console.error("  Create a .env.local from .env.example first.");
-    process.exit(1);
-  }
+/** What `--fill` may add, and the field that matches an entry to its built-in version. */
+const FILL: { section: string; match: string; fields: string[] }[] = [
+  { section: "projects", match: "slug", fields: ["summary", "client", "highlights"] },
+  { section: "services", match: "title", fields: ["category"] },
+];
 
-  console.log("Seeding content into Supabase …\n");
+const isEmpty = (v: unknown) => v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
 
-  let updated = 0;
-  let skipped = 0;
-  let failed = 0;
-
-  for (const [key, data] of Object.entries(records)) {
-    try {
-      const existing = await readContentSection<unknown>(key);
-      if (existing !== null) {
-console.log(`• ${key.padEnd(14)} — already present, skipped.`);
-      skipped++;
-        continue;
-      }
-      await writeContentSection(key, data);
-      console.log(`• ${key.padEnd(14)} — uploaded ✓`);
-      updated++;
-    } catch (err) {
-      console.error(`✗ ${key} — ${err instanceof Error ? err.message : err}`);
-      failed++;
+async function seed() {
+  for (const [key, data] of Object.entries(contentDefaults)) {
+    if ((await readContentSection(key)) !== null) {
+      console.log(`${key}: already there, not changed`);
+      continue;
     }
+    await writeContentSection(key, data);
+    console.log(`${key}: uploaded`);
   }
-
-  console.log(
-    `\nDone → ${updated} uploaded, ${skipped} skipped, ${failed} failed.`
-  );
-
-  if (failed > 0) process.exitCode = 1;
 }
 
-main();
+async function fill(write: boolean) {
+  for (const { section, match, fields } of FILL) {
+    const stored = await readContentSection<Rec[]>(section);
+    if (!Array.isArray(stored)) {
+      console.log(`${section}: not in Supabase yet, run "npm run seed" first`);
+      continue;
+    }
+    const builtIn = new Map((contentDefaults[section] as Rec[]).map((e) => [e[match], e]));
+    let count = 0;
+    const next = stored.map((entry) => {
+      const source = builtIn.get(entry[match]);
+      const added = fields.filter((f) => source && isEmpty(entry[f]) && !isEmpty(source[f]));
+      if (!source || added.length === 0) return entry;
+      count++;
+      console.log(`${section} / ${entry[match]}: ${added.join(", ")}`);
+      return { ...entry, ...Object.fromEntries(added.map((f) => [f, source[f]])) };
+    });
+    if (count === 0) console.log(`${section}: nothing to add`);
+    else if (write) {
+      await writeContentSection(section, next);
+      console.log(`${section}: ${count} entries updated`);
+    }
+  }
+  if (!write) console.log("\nNothing was changed. Add --write to save this.");
+}
+
+async function addNew(write: boolean) {
+  for (const section of ["projects", "experiences"]) {
+    const stored = await readContentSection<Rec[]>(section);
+    if (!Array.isArray(stored)) {
+      console.log(`${section}: not in Supabase yet, run "npm run seed" first`);
+      continue;
+    }
+    const known = new Set(stored.map((e) => e.slug));
+    const missing = (contentDefaults[section] as Rec[]).filter((e) => !known.has(e.slug));
+    missing.forEach((e) => console.log(`${section} / ${e.slug}: ${e.title}`));
+    if (missing.length === 0) console.log(`${section}: nothing to add`);
+    else if (write) {
+      await writeContentSection(section, [...missing, ...stored]);
+      console.log(`${section}: ${missing.length} added in front of the ${stored.length} already there`);
+    }
+  }
+  if (!write) console.log("\nNothing was changed. Add --write to save this.");
+}
+
+async function main() {
+  if (!isSupabaseConfigured()) {
+    throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not set. Copy .env.example to .env.local first.");
+  }
+  const args = process.argv.slice(2);
+  const write = args.includes("--write");
+  if (args.includes("--fill")) await fill(write);
+  else if (args.includes("--new")) await addNew(write);
+  else await seed();
+}
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : err);
+  process.exitCode = 1;
+});

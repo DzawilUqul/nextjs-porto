@@ -27,6 +27,12 @@ export interface ContentDetail {
 // Project / Work Item
 // ============================================================
 
+/** A key figure, e.g. { value: "76", label: "warehouse tables" } */
+export interface Highlight {
+  value: string;
+  label: string;
+}
+
 /** Category enum for works filtering */
 export enum WorkCategory {
   All = "All",
@@ -34,6 +40,10 @@ export enum WorkCategory {
   ComputerVision = "Computer Vision",
   NLP = "NLP",
   AIDev = "AI & Automation",
+  FullStack = "Full Stack",
+  DataEngineering = "Data Engineering",
+  WorkflowAutomation = "Workflow Automation",
+  Scraping = "Scraping & Research",
 }
 
 /**
@@ -42,12 +52,25 @@ export enum WorkCategory {
 export interface Project {
   slug: string;
   title: string;
+  /** One sentence shown in lists and under the title. */
+  summary?: string;
+  /** Who the work was for. */
+  client?: string;
+  /** Key figures shown at the top of the page. */
+  highlights?: Highlight[];
   description: string;
   primaryImage: string;
   galleryImages: string[];
   technologies: Technology[];
   categories: WorkCategory[];
   link?: string;
+  /**
+   * Show `link` to visitors. Off by default: many live systems are internal,
+   * so the site says they are live without publishing the address.
+   */
+  linkPublic?: boolean;
+  /** Live in production. Also set by the content layer when `link` exists. */
+  isLive?: boolean;
   isComingSoon?: boolean;
   github?: string;
   youtube?: string;
@@ -56,6 +79,7 @@ export interface Project {
   publishedDate?: string;
   /** Sections shown on the detail page */
   details?: ContentDetail[];
+  detailsHeading?: string;
   footerText?: string;
   footerImages?: string[];
 }
@@ -132,7 +156,7 @@ export interface Certification {
 }
 
 // ============================================================
-// Certificate entry for the marquee/testimonial section
+// Certificate scan shown as a thumbnail
 // ============================================================
 
 export interface CertificateEntry {
@@ -145,18 +169,18 @@ export interface CertificateEntry {
 // ============================================================
 
 export interface Service {
-  iconName: string;
   title: string;
   description: string;
+  /** Links the service to matching projects. */
+  category?: string;
 }
 
 // ============================================================
-// Skill entry for the marquee
+// Tool shown in the "Tools" list
 // ============================================================
 
 export interface Skill {
   name: string;
-  src: string;
 }
 
 // ============================================================
@@ -195,7 +219,8 @@ export interface SiteContent {
 }
 
 export interface SocialLink {
-  icon: string;
+  /** Only needed when the address does not reveal the service. */
+  icon?: string;
   path: string;
 }
 

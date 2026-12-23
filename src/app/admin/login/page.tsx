@@ -1,73 +1,60 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useFormState, useFormStatus } from "react-dom";
+import { KnitPanel } from "@/components/knit/Knit";
 import { loginAction, type LoginState } from "@/lib/actions";
-import Logo from "@/components/Logo";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="btn btn-accent w-full">
+    <button type="submit" disabled={pending} className="btn btn-primary w-full">
       {pending ? "Signing in…" : "Sign in"}
     </button>
   );
 }
 
 export default function LoginPage() {
-  const router = useRouter();
   const [state, formAction] = useFormState<LoginState, FormData>(loginAction, null);
 
-  useEffect(() => {
-    if (state && !state.error) {
-      router.push("/admin");
-      router.refresh();
-    }
-  }, [state, router]);
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-6">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center">
-          <Logo light />
-        </div>
-
-        <div className="rounded-2xl bg-white p-7 shadow-2xl">
-          <h1 className="text-xl font-bold text-foreground">Admin access</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Enter the admin password to manage site content.
-          </p>
-
-          <form action={formAction} className="mt-6 space-y-4">
+    <div className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <main className="flex flex-col justify-center px-5 py-12 md:px-16">
+        <div className="mx-auto w-full max-w-sm">
+          <h1 className="title">Sign in to edit the site</h1>
+          <form action={formAction} className="mt-8 space-y-5">
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-xs font-semibold text-slate-600">
+              <label htmlFor="password" className="field-label">
                 Password
               </label>
               <input
                 type="password"
                 id="password"
                 name="password"
+                autoComplete="current-password"
                 required
                 autoFocus
-                className="input"
-                placeholder="••••••••"
+                aria-invalid={state?.error ? true : undefined}
+                aria-describedby={state?.error ? "login-error" : undefined}
+                className="field"
               />
+              {state?.error && (
+                <p id="login-error" role="alert" className="mt-2 text-[15px] font-medium text-red-700">
+                  {state.error}
+                </p>
+              )}
             </div>
-
-            {state?.error && (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                {state.error}
-              </p>
-            )}
-
             <SubmitButton />
           </form>
+          <Link href="/" className="link mt-6 inline-block">
+            Back to the site
+          </Link>
         </div>
-
-        <p className="mt-6 text-center text-xs text-slate-500">
-          Protected area — authorized personnel only.
-        </p>
+      </main>
+      <div className="relative hidden overflow-hidden lg:block">
+        <div className="absolute inset-0">
+          <KnitPanel />
+        </div>
       </div>
     </div>
   );

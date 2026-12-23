@@ -1,3 +1,4 @@
+import { WorkCategory } from "@/types";
 import type {
   AboutContent,
   ContactContent,
@@ -8,6 +9,7 @@ import type {
   Skill,
   CertificateEntry,
 } from "@/types";
+import { projectsData, educationData, experienceData, certificationData } from "@/data";
 
 // ============================================================
 // Content defaults
@@ -15,14 +17,13 @@ import type {
 // and as the seed source for `npm run seed`.
 // ============================================================
 
-const currentYear = new Date().getFullYear();
-
 const getAge = () => {
-  const birthDate = new Date("2000-12-05");
-  const age = currentYear - birthDate.getFullYear();
-  const month = new Date().getMonth() - birthDate.getMonth();
-  if (month < 0) return age - 1;
-  return age;
+  const birth = new Date("2000-12-05");
+  const now = new Date();
+  const hadBirthday =
+    now.getMonth() > birth.getMonth() ||
+    (now.getMonth() === birth.getMonth() && now.getDate() >= birth.getDate());
+  return now.getFullYear() - birth.getFullYear() - (hadBirthday ? 0 : 1);
 };
 
 export const defaultSite: SiteContent = {
@@ -45,12 +46,12 @@ export const defaultHero: HeroContent = {
   image: "/assets/hero/lanyard.png",
   imageAlt: "Dzawil Uqul - AI Engineer portrait",
   primaryCta: { label: "Contact me", target: "#contact" },
-  secondaryCta: { label: "View my work", target: "#work" },
+  secondaryCta: { label: "View my work", target: "/works" },
 };
 
 export const defaultStats: HeroStat[] = [
   { value: 3, suffix: "+", label: "Years of experience" },
-  { value: 10, suffix: "+", label: "Projects completed" },
+  { value: 30, suffix: "+", label: "Projects completed" },
   { value: 7, suffix: "+", label: "Certifications earned" },
 ];
 
@@ -60,6 +61,7 @@ export const defaultAbout: AboutContent = {
   paragraphs: [
     "I am an Informatics Engineering graduate with a GPA of 3.97, specialized in Artificial Intelligence with a proven talent for architecting and implementing end-to-end computer vision solutions.",
     "My work spans the full development lifecycle — from algorithmic research and deep learning model design to real-world deployment on edge devices like Jetson Nano. I've published research in international seminars and actively build systems both independently and within collaborative university teams.",
+    "Beyond research, I build production systems for PT Infashion, an Indonesian knitwear exporter for the US market: a 76-table data platform consolidating seven data sources, a near-real-time Salesforce CDC sync, a 21-page PPIC dashboard with at-most-once email automation, an HR platform for ~300 employees, and factory-floor tracking — all live in production.",
   ],
   image: "/assets/hero/dzawil_lanyard.png",
   facts: [
@@ -71,25 +73,25 @@ export const defaultAbout: AboutContent = {
 
 export const defaultServices: Service[] = [
   {
-    iconName: "FaCamera",
+    category: WorkCategory.ComputerVision,
     title: "Computer Vision Engineer",
     description:
       "Architecting and implementing end-to-end computer vision solutions — from segmentation and object detection to real-time edge deployment.",
   },
   {
-    iconName: "FaChartLine",
+    category: WorkCategory.DataScience,
     title: "Data Scientist",
     description:
       "End-to-end data science: cleaning, EDA, feature engineering, predictive modeling, and statistical analysis to drive actionable insights.",
   },
   {
-    iconName: "FaComments",
+    category: WorkCategory.NLP,
     title: "NLP Specialist",
     description:
       "Building natural language processing systems — sentiment analysis, semantic search, and AI agents that understand and generate language.",
   },
   {
-    iconName: "FaRobot",
+    category: WorkCategory.AIDev,
     title: "AI Engineer & Automation",
     description:
       "Designing multi-agent AI systems and automation pipelines that research, generate content, and publish fully autonomously.",
@@ -97,24 +99,24 @@ export const defaultServices: Service[] = [
 ];
 
 export const defaultSkills: Skill[] = [
-  { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
-  { name: "TensorFlow", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" },
-  { name: "Keras", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg" },
-  { name: "OpenCV", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" },
-  { name: "ONNX", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/onnx/onnx-original.svg" },
-  { name: "CUDA", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cuda/cuda-original.svg" },
-  { name: "Pandas", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
-  { name: "NumPy", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" },
-  { name: "scikit-learn", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" },
-  { name: "SQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-  { name: "Streamlit", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" },
-  { name: "FastAPI", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
-  { name: "TypeScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-  { name: "JavaScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-  { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-  { name: "Next.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original-wordmark.svg" },
-  { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-  { name: "Git", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+  { name: "Python" },
+  { name: "TensorFlow" },
+  { name: "Keras" },
+  { name: "OpenCV" },
+  { name: "ONNX" },
+  { name: "CUDA" },
+  { name: "Pandas" },
+  { name: "NumPy" },
+  { name: "scikit-learn" },
+  { name: "SQL" },
+  { name: "Streamlit" },
+  { name: "FastAPI" },
+  { name: "TypeScript" },
+  { name: "JavaScript" },
+  { name: "React" },
+  { name: "Next.js" },
+  { name: "Node.js" },
+  { name: "Git" },
 ];
 
 export const defaultCertificates: CertificateEntry[] = [
@@ -128,7 +130,7 @@ export const defaultCertificates: CertificateEntry[] = [
 
 export const defaultContact: ContactContent = {
   email: "dzawilu@gmail.com",
-  phone: "+62 812-3456-7890",
+  phone: "",
   location: "Semarang, Indonesia",
   formspreeId: "xovqlnjk",
   ctaTitle: "Let's Work Together",
@@ -149,8 +151,8 @@ export const contentDefaults: Record<string, unknown> = {
   skills: defaultSkills,
   certificates: defaultCertificates,
   contact: defaultContact,
-  projects: [],
-  educations: [],
-  experiences: [],
-  certifications: [],
+  projects: projectsData,
+  educations: educationData,
+  experiences: experienceData,
+  certifications: certificationData,
 };
